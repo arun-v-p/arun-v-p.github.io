@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Arun is a computer science student building useful software with AI inside it.">
+  <meta property="og:title" content="Arun — Software Engineer">
+  <meta property="og:description" content="Useful software, thoughtful systems, and AI where it earns its place.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arun-v-p.github.io/">
+  <meta property="og:image" content="https://arun-v-p.github.io/social-preview.png">
+  <meta name="twitter:card" content="summary">
+  <title>Arun — Software Engineer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Arun V P","jobTitle":"Software Engineer","email":"mailto:ar7vp02@gmail.com","sameAs":["https://github.com/arun-v-p","https://www.linkedin.com/in/arun-vp-2jy4/"],"knowsAbout":["Python","TypeScript","React","SQL","PostgreSQL","Software Engineering","Artificial Intelligence"]}
+  </script>
+  <style>
+    :root { --ink:#0b1020; --panel:#111a31; --paper:#f5f2ec; --muted:#aab4ca; --line:rgba(245,242,236,.16); --coral:#ff765d; --lime:#d5f65a; --max:1200px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--paper); background:var(--ink); font:400 16px/1.55 "DM Sans",sans-serif; overflow-x:hidden; }
+    a { color:inherit; }
+    :focus-visible { outline:3px solid var(--lime); outline-offset:4px; }
+    .skip { position:absolute; left:1rem; top:-4rem; z-index:20; background:var(--lime); color:var(--ink); padding:.65rem 1rem; border-radius:999px; font-weight:700; text-decoration:none; }
+    .skip:focus { top:1rem; }
+    .shell { width:min(var(--max), calc(100% - 3rem)); margin:auto; }
+    .nav { position:fixed; inset:0 0 auto; z-index:10; padding:1.2rem 0; background:linear-gradient(to bottom, rgba(11,16,32,.93), rgba(11,16,32,0)); }
+    .nav .shell { display:flex; justify-content:space-between; align-items:center; }
+    .brand { display:flex; gap:.65rem; align-items:center; font:600 1rem "Space Grotesk",sans-serif; letter-spacing:-.04em; text-decoration:none; }
+    .brand i { flex:0 0 .8rem; width:.8rem; height:.8rem; margin-right:1rem; border-radius:50%; background:var(--coral); box-shadow:1rem 0 0 var(--lime); }
+    .nav-links { display:flex; align-items:center; gap:1.5rem; font:500 .82rem "DM Mono",monospace; }
+    .nav-links a { text-decoration:none; }
+    .nav-links a:last-child { border:1px solid var(--line); border-radius:999px; padding:.58rem .88rem; }
+    .eyebrow { display:flex; gap:.6rem; align-items:center; color:var(--lime); font:500 .74rem "DM Mono",monospace; letter-spacing:.08em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:1.7rem; border-top:1px solid currentColor; }
+    .hero { min-height:100svh; display:grid; align-items:end; padding:9rem 0 4rem; position:relative; }
+    .hero-grid { display:grid; grid-template-columns:1.18fr .82fr; gap:4rem; align-items:end; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { margin:.9rem 0 1.6rem; max-width:10ch; font:600 clamp(4rem,9.2vw,8.4rem)/.9 "Space Grotesk",sans-serif; letter-spacing:-.085em; }
+    h1 em { color:var(--coral); font-style:normal; }
+    .intro { max-width:34rem; color:var(--muted); font-size:clamp(1.05rem,1.8vw,1.35rem); }
+    .hero-actions { display:flex; gap:.8rem; flex-wrap:wrap; margin-top:2rem; }
+    .button { display:inline-flex; align-items:center; gap:.6rem; padding:.8rem 1.05rem; border-radius:999px; background:var(--lime); color:var(--ink); font:700 .85rem "DM Mono",monospace; text-decoration:none; }
+    .button.alt { color:var(--paper); background:transparent; border:1px solid var(--line); }
+    .arrow { transition:transform .2s ease; }.button:hover .arrow { transform:translateX(.25rem); }
+    .system { aspect-ratio:1/1; min-height:23rem; overflow:hidden; position:relative; border:1px solid var(--line); border-radius:1.4rem; background:radial-gradient(circle at 65% 30%,rgba(255,118,93,.35),transparent 30%), linear-gradient(135deg,#15203b,#0d1427 60%); }
+    .system::before { content:""; position:absolute; inset:0; opacity:.35; background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:34px 34px; }
+    .orbit { position:absolute; border:1px solid rgba(213,246,90,.5); border-radius:50%; animation:turn 16s linear infinite; }
+    .orbit.a { width:72%; height:72%; left:14%; top:14%; }.orbit.b { width:43%; height:43%; left:28.5%; top:28.5%; animation-direction:reverse; animation-duration:10s; }
+    .node { position:absolute; width:1.1rem; aspect-ratio:1; border-radius:50%; background:var(--lime); box-shadow:0 0 0 7px rgba(213,246,90,.12); }.node.a { top:24%; right:22%; }.node.b { bottom:23%; left:22%; background:var(--coral); box-shadow:0 0 0 7px rgba(255,118,93,.12); }.node.c { top:48%; left:48%; width:.7rem; }
+    .system-note { position:absolute; bottom:1.25rem; left:1.25rem; right:1.25rem; display:flex; justify-content:space-between; color:var(--paper); font:500 .68rem "DM Mono",monospace; }
+    @keyframes turn { to { transform:rotate(360deg); } }
+    section { padding:7.5rem 0; border-top:1px solid var(--line); }
+    .section-head { display:grid; grid-template-columns:.42fr 1fr; gap:2rem; align-items:start; margin-bottom:3.2rem; }.section-head > .eyebrow,.about > .eyebrow { padding-top:.45rem; }.section-head h2 { max-width:13ch; margin:0; font:600 clamp(2.2rem,5vw,4.8rem)/.96 "Space Grotesk",sans-serif; letter-spacing:-.07em; }.section-copy { max-width:33rem; margin:1.2rem 0 0; color:var(--muted); }
+    .work-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:1rem; }.project { grid-column:span 7; padding:1.4rem; min-height:31rem; display:flex; flex-direction:column; justify-content:space-between; border:1px solid var(--line); border-radius:1.3rem; background:var(--panel); text-decoration:none; transition:transform .25s ease,border-color .25s ease; }.project:hover { transform:translateY(-.4rem); border-color:rgba(213,246,90,.7); }.project.side { grid-column:span 5; background:#29233b; }.project-kicker { color:var(--lime); font:500 .7rem "DM Mono",monospace; text-transform:uppercase; }.project h3 { max-width:11ch; margin:0; font:600 clamp(2rem,3.8vw,3.4rem)/1 "Space Grotesk",sans-serif; letter-spacing:-.045em; }.project .meta { display:flex; justify-content:space-between; gap:1rem; color:var(--muted); font:500 .75rem "DM Mono",monospace; }.project-graphic { width:100%; flex:1; display:grid; place-items:center; margin:1.5rem 0; }.planner { width:min(100%,360px); padding:1rem; display:grid; grid-template-columns:1.2fr .8fr; gap:.7rem; border-radius:.7rem; color:#20293b; background:var(--paper); transform:rotate(-3deg); box-shadow:1rem 1rem 0 rgba(0,0,0,.15); }.planner div { min-height:3rem; border-radius:.25rem; background:#dce5d2; }.planner div:nth-child(2n) { background:#ffb5a8; }.planner div:first-child { grid-row:span 2; background:#b9d6ff; }.spark { width:75%; height:55%; border:1px solid rgba(245,242,236,.45); border-radius:50% 50% 1rem 1rem; transform:skewY(-8deg); position:relative; }.spark::before,.spark::after { content:""; position:absolute; border-radius:50%; background:var(--coral); }.spark::before { width:2.7rem; height:2.7rem; left:12%; top:18%; box-shadow:8rem 4rem 0 var(--lime),14rem -1rem 0 #8f85e8; }.spark::after { width:1px; height:100%; left:50%; background:var(--lime); }
+    .capabilities { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); }.capability { padding:1.5rem 1.5rem 0 0; min-height:15rem; border-right:1px solid var(--line); }.capability:not(:first-child) { padding-left:1.5rem; }.capability:last-child { border-right:0; }.num { color:var(--coral); font:500 .72rem "DM Mono",monospace; }.capability h3 { margin:2.6rem 0 .8rem; font:600 1.5rem "Space Grotesk",sans-serif; letter-spacing:-.05em; }.capability p { color:var(--muted); }
+    .about { display:grid; grid-template-columns:.42fr 1fr; gap:2rem; align-items:start; }.about-copy { max-width:44rem; margin:0; font:500 clamp(1.55rem,3vw,2.6rem)/1.15 "Space Grotesk",sans-serif; letter-spacing:-.055em; }.about-copy strong { color:var(--lime); font-weight:inherit; }.facts { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:2rem; }.facts span { padding:.45rem .7rem; border:1px solid var(--line); border-radius:999px; color:var(--muted); font:500 .72rem "DM Mono",monospace; }
+    .contact { padding-bottom:4rem; }.contact-card { padding:clamp(2rem,6vw,5rem); border-radius:1.4rem; background:var(--coral); color:var(--ink); }.contact-card h2 { max-width:11ch; font:600 clamp(3.2rem,7.5vw,7rem)/.9 "Space Grotesk",sans-serif; letter-spacing:-.085em; }.contact-card a { display:inline-flex; margin-top:1rem; color:var(--ink); font:600 clamp(1.1rem,2vw,1.65rem) "DM Mono",monospace; text-decoration-thickness:2px; text-underline-offset:.25em; }
+    footer { display:flex; justify-content:space-between; gap:1rem; padding:1.5rem 0 2.5rem; color:var(--muted); font:500 .72rem "DM Mono",monospace; }
+    @media (max-width:760px) { .shell { width:min(100% - 2rem,var(--max)); }.nav-links a:not(:last-child) { display:none; }.hero { min-height:auto; padding:8rem 0 3rem; }.hero-grid,.section-head,.about { grid-template-columns:1fr; gap:1.5rem; }.section-head > .eyebrow,.about > .eyebrow { padding-top:0; }.section-head h2 { max-width:none; }.system { min-height:18rem; }.section-head { margin-bottom:2rem; }.project,.project.side { grid-column:span 12; min-height:24rem; }.capabilities { grid-template-columns:1fr; }.capability,.capability:not(:first-child) { padding:1.5rem 0; border-right:0; border-bottom:1px solid var(--line); }.capability:last-child { border-bottom:0; } section { padding:5rem 0; } footer { flex-direction:column; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; }.orbit { animation:none; }.project,.arrow { transition:none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav"><div class="shell"><a class="brand" href="#top"><i aria-hidden="true"></i> Arun V P</a><nav class="nav-links" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Let’s talk ↗</a></nav></div></header>
+  <main id="main">
+    <section class="hero" id="top"><div class="shell hero-grid"><div><div class="eyebrow">Software engineer in progress</div><h1>I build useful software <em>with AI</em> inside.</h1><p class="intro">I’m Arun, a computer science student from Kerala who turns messy, everyday problems into focused digital tools.</p><div class="hero-actions"><a class="button" href="#work">See selected work <span class="arrow">→</span></a><a class="button alt" href="mailto:ar7vp02@gmail.com">Start a conversation</a></div></div><div class="system" aria-label="Abstract visual of connected software systems"><div class="orbit a"></div><div class="orbit b"></div><i class="node a"></i><i class="node b"></i><i class="node c"></i><div class="system-note"><span>SYSTEM / 01</span><span>BUILD · LEARN · ITERATE</span></div></div></div></section>
+    <section id="work"><div class="shell"><div class="section-head"><div class="eyebrow">Selected work</div><div><h2>Products with a point of view.</h2><p class="section-copy">I care about the invisible parts as much as the interface: structure, state, reliability, and the small decisions that make a product feel considered.</p></div></div><div class="work-grid"><a class="project" href="studydesk.html"><span class="project-kicker">01 / Shipped project</span><div class="project-graphic"><div class="planner" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div></div></div><h3>StudyDesk</h3><div class="meta"><span>React · TypeScript · Supabase</span><span>Read case study →</span></div></a><a class="project side" href="https://arun-v-p.github.io/StudyDesk/" target="_blank" rel="noopener"><span class="project-kicker">02 / Live product</span><div class="project-graphic"><div class="spark" aria-hidden="true"></div></div><h3>Plan better. Stay local first.</h3><div class="meta"><span>Offline-first · PostgreSQL · IndexedDB</span><span>Open demo ↗</span></div></a></div></div></section>
+    <section><div class="shell"><div class="section-head"><div class="eyebrow">How I work</div><div><h2>Build the useful thing first.</h2></div></div><div class="capabilities"><article class="capability"><span class="num">01</span><h3>Thoughtful backends</h3><p>Python, SQL, APIs, data modelling, and the foundations that make an app dependable.</p></article><article class="capability"><span class="num">02</span><h3>AI with a job to do</h3><p>I’m interested in AI when it removes real friction—not when it is added as decoration.</p></article><article class="capability"><span class="num">03</span><h3>Product-minded learning</h3><p>I learn through shipping: choosing a problem, making trade-offs, and improving from real use.</p></article></div></div></section>
+    <section id="about"><div class="shell about"><div class="eyebrow">About</div><div><p class="about-copy">I’m a B.Tech computer science student at KTU, based in Kerala. I’m especially drawn to <strong>backend engineering</strong>, well-designed tools, and the challenge of turning complex ideas into products people can actually use.</p><div class="facts"><span>Python</span><span>TypeScript</span><span>React</span><span>Java</span><span>SQL</span><span>PostgreSQL</span><span>Git</span><span>Open to software roles</span></div></div></div></section>
+    <section class="contact" id="contact"><div class="shell"><div class="contact-card"><div class="eyebrow" style="color:#0b1020">Available for conversations</div><h2>Have a problem worth solving?</h2><a href="mailto:ar7vp02@gmail.com">ar7vp02@gmail.com ↗</a></div></div></section>
+  </main>
+  <footer class="shell"><span>© <span id="year"></span> Arun V P</span><span>Kerala, India · <a href="https://www.linkedin.com/in/arun-vp-2jy4/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/arun-v-p" target="_blank" rel="noopener">GitHub</a></span></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
