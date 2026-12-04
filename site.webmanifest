@@ -1,0 +1,10 @@
+{
+  "name": "Arun V P — Software Engineer",
+  "short_name": "Arun V P",
+  "description": "Portfolio of Arun V P, a software engineer building useful software with AI inside it.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
