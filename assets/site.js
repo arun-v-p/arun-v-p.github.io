@@ -115,14 +115,13 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
 
 const gallery = document.querySelector('dialog');
 if (gallery?.showModal) {
-  const tabs = gallery.querySelectorAll('button');
+  const tabs = gallery.querySelectorAll('button[aria-pressed]');
   function show(index) {
     const img = gallery.querySelector('img');
     const view = tabs[index].textContent;
-    img.src = 'assets/' + view + '.png';
-    img.alt = 'StudyDesk ' + view + ' with sample data';
-    tabs[0].setAttribute('aria-pressed',index===0);
-    tabs[1].setAttribute('aria-pressed',index===1);
+    img.src = 'assets/oroquill-' + view.toLowerCase() + '.png';
+    img.alt = 'Oroquill ' + view + ' with sample data';
+    tabs.forEach((tab,i) => tab.setAttribute('aria-pressed',i===index));
   }
   document.querySelectorAll('.feature figure a').forEach(link => {
     link.setAttribute('aria-haspopup','dialog');
@@ -133,9 +132,8 @@ if (gallery?.showModal) {
       gallery.showModal();
     };
   });
-  tabs[0].onclick = () => show(0);
-  tabs[1].onclick = () => show(1);
-  tabs[2].onclick = () => gallery.close();
+  tabs.forEach((tab,i) => tab.onclick = () => show(i));
+  gallery.querySelector('button:last-child').onclick = () => gallery.close();
   gallery.onclick = e => {if(e.target===gallery) gallery.close();};
 }
 const c=document.createElement('canvas')
