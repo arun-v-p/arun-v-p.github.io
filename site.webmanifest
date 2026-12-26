@@ -1,10 +1,16 @@
 {
-  "name": "Arun V P — Software Engineer",
+  "name": "Arun V P — Portfolio",
   "short_name": "Arun V P",
-  "description": "Portfolio of Arun V P, a software engineer building useful software with AI inside it.",
+  "description": "Selected software projects by Arun V P, computer science student.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b1020",
-  "theme_color": "#0b1020",
-  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "background_color": "#eee9df",
+  "theme_color": "#eee9df",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
 }

@@ -1,22 +1,15 @@
-# Arun V P Portfolio
+# Arun V P — Portfolio
 
-A dependency-free static portfolio. The live page is `index.html`; the earlier portfolio is retained as `Arun.html` for reference.
+[Visit the portfolio](https://arun-v-p.github.io/)
 
-## Preview locally
+The portfolio runs on GitHub Pages with plain HTML, CSS and JavaScript. Open `index.html` directly to preview it. No installation or build step is needed.
 
-Open `index.html` in a browser. No install or build step is required.
+- `index.html` contains the homepage, project links and contact details.
+- `studydesk.html` contains the StudyDesk case study.
+- `assets/site.css` controls the responsive layout and split-flap styling.
+- `assets/site.js` controls the mechanical display, optional sound and project gallery.
+- The timetable and calendar screenshots use sample data. DM Sans is bundled under the SIL Open Font License in `assets/font-license.txt`.
 
-## Publish
+Sound starts off. The display honors the reduced motion preference and keeps its letters visible without JavaScript.
 
-The folder can be deployed directly to GitHub Pages, Netlify, Cloudflare Pages, or Vercel as a static site. Set `index.html` as the site root.
-
-## Before publishing
-
-1. Replace the temporary social-share setup with a real public URL and an Open Graph image.
-2. Add a real résumé link only after placing the PDF in this folder.
-3. Add project pages or cards as new work is ready; avoid placeholders that imply unshipped work.
-4. Add the deployed URL to `robots.txt` as a `Sitemap:` entry if you later create `sitemap.xml`.
-
-## Content source
-
-Current bio and StudyDesk technology details are based on the portfolio content in `Arun.html`.
+GitHub Pages publishes from the root of `main`. Keep local drafts in the ignored `archive/` folder.
