@@ -84,6 +84,9 @@ button{font:inherit;color:inherit;background:none;cursor:pointer;border:none;pad
 .hello .tile{perspective:54em}
 @media (min-width:761px) and (prefers-reduced-motion:no-preference) {
   #nameboard .tile > .face:first-child {transform:translateZ(0)}
+  /* The temporary halves only need the panel colour, glyph and hinge. */
+  #nameboard .face:is(.upper,.lower) {box-shadow:none}
+  #nameboard .face:is(.upper,.lower)::before {content:none}
 }
 .face.upper{clip-path:inset(0 0 50% 0)}
 .face.lower{clip-path:inset(50% 0 0 0)}

@@ -119,7 +119,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
     let visible = false;
     let paused = false;
     let timer;
-    let opening = !scrollY && !location.hash && !matchMedia('(max-width:760px)').matches;
+    let opening = !location.hash && !matchMedia('(max-width:760px)').matches;
     function showName() {
       changing = false;
       tiles.forEach((tile,i) => {
@@ -190,6 +190,8 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       syncBoard();
     };
     new IntersectionObserver(([entry]) => {
+      // Check restored scroll position after the browser has laid out the page.
+      if (opening && scrollY) finishOpening();
       visible = entry.intersectionRatio >= .4;
       syncBoard();
     }, {threshold:[0,.4]}).observe(board);
