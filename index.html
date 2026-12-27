@@ -5,21 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arun V P — Portfolio</title>
 <meta name="theme-color" content="#eee9df">
-<meta name="description" content="Computer science student at KTU interested in backend engineering. Explore selected software projects, technical skills and contact details.">
+<meta name="description" content="Computer science student at KTU interested in backend engineering. Explore Oroquill, an academic planner, and try interactive examples of its timetable and date logic.">
 <link rel="canonical" href="https://arun-v-p.github.io/">
 <meta property="og:title" content="Arun V P — Portfolio">
-<meta property="og:description" content="Computer science student at KTU interested in backend engineering. Explore selected software projects, technical skills and contact details.">
+<meta property="og:description" content="Computer science student at KTU interested in backend engineering. Explore Oroquill, an academic planner, and try interactive examples of its timetable and date logic.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arun-v-p.github.io/">
 <meta property="og:image" content="https://arun-v-p.github.io/social-preview.png">
+<meta property="og:image:alt" content="Arun V P on a mechanical split-flap display">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/site.css?v=5">
-<script defer src="assets/site.js?v=5"></script>
-<link rel="stylesheet" href="assets/studio.css?v=5">
-<link rel="stylesheet" href="assets/mechanical.css">
-<script defer src="assets/studio.js?v=5"></script>
+<link rel="stylesheet" href="assets/site.css?v=6">
+<script defer src="assets/site.js?v=6"></script>
+<link rel="stylesheet" href="assets/studio.css?v=6">
+<link rel="stylesheet" href="assets/mechanical.css?v=6">
+<script defer src="assets/studio.js?v=6"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -28,7 +30,7 @@
 <header><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Arun V P</a>
 <div class="controls">
  <button class="cycle" aria-controls="nameboard" aria-label="Pause display" hidden>Pause</button>
- <button class="sound" aria-pressed="false" aria-label="Mechanical click sound" hidden>Sound off</button>
+ <button class="sound" aria-pressed="false" hidden>Sound off</button>
 </div>
 <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="https://github.com/arun-v-p">GitHub ↗</a><a href="#contact">Contact ↓</a></nav></header>
 <div class="center">
@@ -64,7 +66,7 @@
    </div>
    <figure>
  <div class="lens"><video id="demo" muted loop playsinline preload="none" width="2016" height="1400" poster="assets/oroquill-today.png" data-src="assets/oroquill-demo.mp4" aria-label="Oroquill demo showing Today, Timetable and Calendar with sample data"></video></div>
- <figcaption class="mono"><button id="play" aria-controls="demo" type="button" hidden>Play demo</button><a href="assets/oroquill-today.png" aria-label="Preview Oroquill screenshots">Screenshots ↗</a></figcaption>
+ <figcaption class="mono"><button id="play" aria-controls="demo" type="button" hidden>Play demo</button><a href="assets/oroquill-today.png" aria-label="Screenshots of Oroquill">Screenshots ↗</a></figcaption>
  </figure>
   </div>
   <section class="engine" aria-label="Engineering details">
@@ -109,7 +111,7 @@
  <div class="project-foot"><span class="mono">React · TypeScript · IndexedDB</span><a href="oroquill.html#lanes">Try the layout example ↗</a><a href="https://github.com/arun-v-p/Oroquill">Source code ↗</a></div>
 </section>
 <section id="about" class="profile">
- <div><h2 class="label">About</h2><svg id="gears" viewBox="0 0 320 224" aria-hidden="true"></svg></div>
+ <div><h2 class="label">About</h2><img class="cutaway" src="assets/flap.svg" alt="" width="400" height="310"></div>
  <div class="bio">
   <p>I’m Arun, a computer science student at KTU interested in backend engineering.</p>
   <p class="example">Building Oroquill meant deciding what belongs to an account, what stays in the browser and how a student can move their work to another device.</p>

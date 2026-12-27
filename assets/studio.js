@@ -19,44 +19,6 @@ steps.forEach((button,i) => {
   });
 });
 selectStep(0);
-if (!reduced.matches && 'IntersectionObserver' in window) {
-  const revealLayers = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting || entry.intersectionRatio < .3) return;
-    revealLayers.disconnect();
-    if (reduced.matches) return;
-    layers.forEach(layer => {
-      layer.animate([{transform:'translateY(146px)'}, {transform:getComputedStyle(layer).transform}],
-        {duration:950, easing:'cubic-bezier(.2,.7,.3,1)'});
-    });
-  }, {threshold:.3});
-  revealLayers.observe(engine.querySelector('.apparatus'));
-}
-
-// The pitch radii are proportional to the tooth counts.
-const gears = document.querySelector('#gears');
-function gear(x,y,count,fill) {
-  const r = count * 3;
-  const points = [];
-  for (let i=0;i<count;i++) {
-    for (const [fraction,offset] of [[0,-5],[.14,-5],[.24,5],[.54,5],[.64,-5]]) {
-      const angle = (i+fraction)*2*Math.PI/count;
-      points.push([(r+offset)*Math.cos(angle),(r+offset)*Math.sin(angle)].join(','));
-    }
-  }
-  const holes = Array.from({length:6},(_,j)=>`<circle transform="rotate(${j*60})" cx="${.6*r}" r="${r*.16}" fill="#171511" stroke="#fff5" stroke-width="2"/>`).join('');
-  return `<g transform="translate(${x} ${y})"><g class="rotor">
-    <polygon points="${points.join(' ')}" fill="${fill}" stroke="#211e19" stroke-width="2"/>
-    <circle r="${r-10}" stroke="#fff8" fill="none"/>${holes}
-    <circle r="${.31*r}" fill="url(#brushed)" stroke="#141312" stroke-width="3"/>
-    <circle r="${.14*r}" fill="#211f19"/><path d="M-5 0H5" stroke="#e5dccf" stroke-width="2"/>
-    <path d="M0 ${11-r}v8" stroke="#fff" stroke-width="3"/></g></g>`;
-}
-gears.innerHTML = `<defs><linearGradient id="brushed" x2="1" y2=".4"><stop stop-color="#8f877a"/><stop offset=".45" stop-color="#fffdf4"/><stop offset="1" stop-color="#716c65"/></linearGradient>
-<pattern id="ticks" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#41372d88"/></pattern></defs>
-<rect width="320" height="224" fill="url(#ticks)"/>
-<path d="M5 137H315 M99 0V224 M233 0V224 M0 68H320" stroke="#36291c66" stroke-dasharray="6 4"/>
-${gear(99,137,26,'#393733')}${gear(233,68,24,'#ff711b')}`;
-const wheels = gears.querySelectorAll('.rotor');
 const plot = document.querySelector('#plot');
 const skills = [...document.querySelectorAll('.stack details')];
 const diagrams = [
@@ -76,11 +38,22 @@ const nodes = [
 const legends = ['Revision planner','React view','Browser storage','Git branches · example'];
 function diagram(i) {
   const boxes = nodes[i].map(([x,y,label,accent])=>`<g transform="translate(${x} ${y})">
-    <rect x="-51" y="-19" width="102" height="38" rx="4" fill="${accent?'#ff7626':'#393732'}" stroke="#ffffff40"/>
-    <text y="5" fill="${accent?'#171512':'#fff'}">${label}</text></g>`).join('');
-  plot.innerHTML = `<g stroke="#ff8239" stroke-width="3">${diagrams[i]}</g>
-   <g text-anchor="middle">${boxes}<text x="200" y="263" fill="#eee7da">${legends[i]}</text></g>`;
-  if (!reduced.matches) plot.firstChild.animate([{strokeDasharray:'0 800'},{strokeDasharray:'800 0'}],{duration:740,easing:'ease-out'});
+    <rect x="-55" y="-20" width="110" height="45" rx="6" fill="#090908"/>
+    <rect x="-55" y="-22" width="110" height="42" rx="6" fill="url(#${accent?'copper':'key'})" stroke="#eee5d966"/>
+    <text y="5" fill="${accent?'#181511':'#fffaf1'}">${label}</text></g>`).join('');
+  plot.innerHTML = `<defs>
+    <linearGradient id="key" x2=".2" y2="1"><stop stop-color="#59554c"/><stop offset="1" stop-color="#272624"/></linearGradient>
+    <linearGradient id="copper" x2=".2" y2="1"><stop stop-color="#ffac56"/><stop offset="1" stop-color="#ff690b"/></linearGradient>
+    <pattern id="boardGrid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#eee6d232"/></pattern>
+    <g id="screw"><circle r="5" fill="#0d0d0c" stroke="#878276"/><path d="M-2 2L2 -2" stroke="#878276"/></g></defs>
+    <rect width="400" height="280" fill="url(#boardGrid)"/>
+    <use href="#screw" x="13" y="13"/><use href="#screw" x="387" y="13"/>
+    <use href="#screw" x="13" y="267"/><use href="#screw" x="387" y="267"/>
+    <g class="traces" stroke="#ff913e" stroke-width="3" stroke-linejoin="round">${diagrams[i]}</g>
+    <g text-anchor="middle">${boxes}<text class="legend-text" x="200" y="266" fill="#eee7da">${legends[i]}</text></g>`;
+  if (!reduced.matches && i !== 0) {
+    plot.querySelector('.traces').animate([{opacity:.3},{opacity:1}],{duration:300});
+  }
 }
 const plotHome = plot.parentElement;
 const narrow = matchMedia('(max-width:760px)');
@@ -91,61 +64,66 @@ function positionPlot() {
 }
 narrow.addEventListener('change',positionPlot);
 positionPlot();
-diagram(0);
-skills.forEach((item,i)=>item.addEventListener('toggle',()=>{
-  if (!item.open) return;
+let plotted = -1;
+function renderSelection() {
+  const selected = skills.findIndex(item=>item.open);
+  if (selected >= 0 && plotted !== selected) {
+    plotted = selected;
+    diagram(selected);
+  }
+}
+const prepareDiagram = new IntersectionObserver(([entry])=>{
+  if (!entry.isIntersecting) return;
+  prepareDiagram.disconnect();
+  renderSelection();
+},{rootMargin:'480px'});
+prepareDiagram.observe(document.querySelector('#skills'));
+skills.forEach(item=>item.addEventListener('toggle',()=>{
+  if (!item.open || (plotted < 0 && item === skills[0])) return;
   skills.forEach(other=>{if (other!==item) other.open=false;});
   positionPlot();
-  diagram(i);
+  renderSelection();
   if (narrow.matches && item.getBoundingClientRect().top < 0) {
     item.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
   }
 }));
 
-const hero = document.querySelector('.hero');
-const center = document.querySelector('.center');
-const story = document.querySelector('.story');
-const product = story.querySelector('figure');
-const gauges = document.querySelectorAll('.scale i');
-const clamp = x=>Math.min(1,Math.max(0,x));
-function motion() {
-  const h = hero.offsetHeight;
-  const p = reduced.matches ? 0 : clamp(scrollY/(h*.76));
-  const progress = reduced.matches ? 1 : clamp((innerHeight-story.getBoundingClientRect().top)/(innerHeight*.58));
-  const angle = reduced.matches ? 0 : 95*clamp((innerHeight-gears.getBoundingClientRect().top)/(innerHeight+gears.clientHeight));
-  const ending = reduced.matches ? 1 : clamp((innerHeight-sections.at(-1).getBoundingClientRect().top)/innerHeight);
-  hero.style.setProperty('--shade',.86*p*p);
-  center.style.transform = p ? `perspective(1100px) rotateX(${-13*p}deg) scale(${1-.085*p})` : '';
-  gauges[0].style.left = (5+90*p)+'%';
-  gauges[1].style.left = (5+90*ending)+'%';
-  product.style.transform = progress===1 ? '' : `scale(${.89+.11*progress})`;
-  wheels[0].style.transform = `rotate(${angle}deg)`;
-  wheels[1].style.transform = `rotate(${-angle*26/24-1}deg)`;
-}
-reduced.addEventListener('change',queueRail);
-
-
+// Only refresh geometry after layout changes. Scroll updates just select a section.
 const markers = [...document.querySelectorAll('.rail a')];
 const sections = markers.map(link => document.querySelector(link.hash));
-let scheduled = false;
+let offsets = [], bottom = 0, scheduled = false, active = -1;
+function measure() {
+  offsets = sections.map(el => scrollY + el.getBoundingClientRect().top - innerHeight*.43);
+  bottom = document.documentElement.scrollHeight - innerHeight - 2;
+  queueRail();
+}
 function updateRail(){
   scheduled = false;
-  motion();
-  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-  let active = 0;
-  sections.forEach((section,i) => {
-    if (section.getBoundingClientRect().top <= innerHeight*.43) active = i;
-  });
-  if (bottom) active = markers.length-1;
-  markers.forEach((link,i) => {
-    if (i === active) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
-  });
+  const y = scrollY;
+  let next = 0;
+  offsets.forEach((offset,i) => { if (y >= offset) next = i; });
+  if (y >= bottom) next = markers.length-1;
+  if (next === active) return;
+  markers[active]?.removeAttribute('aria-current');
+  markers[next].setAttribute('aria-current','location');
+  active = next;
 }
 function queueRail(){
   if (!scheduled) requestAnimationFrame(updateRail);
   scheduled = true;
 }
-addEventListener('scroll',queueRail,{passive:true});
-addEventListener('resize',queueRail);
-updateRail();
+const resizeSections = new ResizeObserver(measure);
+const showRail = matchMedia('(min-width:1050px)');
+function syncRail() {
+  if (showRail.matches) {
+    sections.forEach(el=>resizeSections.observe(el));
+    addEventListener('scroll',queueRail,{passive:true});
+    addEventListener('resize',measure);
+  } else {
+    resizeSections.disconnect();
+    removeEventListener('scroll',queueRail);
+    removeEventListener('resize',measure);
+  }
+}
+showRail.addEventListener('change',syncRail);
+syncRail();

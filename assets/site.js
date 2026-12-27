@@ -50,14 +50,14 @@ async function flip(tile, next, duration) {
   tile.append(bottom, out, incoming);
   const half = duration / 2;
   const lift = out.animate([
-    {transform:'rotateX(0deg)', filter:'brightness(1)'},
-    {transform:'rotateX(-90deg)', filter:'brightness(.54)'}
+    {transform:'rotateX(0deg)'},
+    {transform:'rotateX(-90deg)'}
   ], {duration:half, easing:'ease-in', fill:'forwards'});
   const land = incoming.animate([
-    {transform:'rotateX(90deg)', filter:'brightness(.6)'},
-    {transform:'rotateX(0deg)', filter:'brightness(1)', offset:.82},
+    {transform:'rotateX(90deg)'},
+    {transform:'rotateX(0deg)', offset:.82},
     {transform:'rotateX(6deg)', offset:.91},
-    {transform:'rotateX(0deg)', filter:'brightness(1)'}
+    {transform:'rotateX(0deg)'}
   ], {delay:half, duration:half, easing:'ease-out', fill:'both'});
   try {
     await Promise.all([lift.finished,land.finished]);
@@ -140,7 +140,12 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       sequence++;
       clearTimeout(timer);
       if (active) {
-        display(0, sequence, true);
+        // Keep the initial name immediately readable on narrow screens.
+        if (matchMedia('(max-width:760px)').matches) {
+          const run = sequence;
+          changing = false;
+          timer = setTimeout(() => display(1, run), 10200);
+        } else display(0, sequence, true);
       } else {
         for (const tile of tiles) {
           tile.getAnimations({subtree:true}).forEach(animation => animation.finish());
@@ -174,9 +179,9 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       } else {
         const picture = el.matches('figure');
         el.animate([
-          {opacity:0,transform:picture?'translateY(26px) scale(.975)':'translateY(16px)'},
+          {opacity:.65,transform:'translateY(9px)'},
           {opacity:1,transform:'none'}
-        ],{duration:picture?780:540,easing:'cubic-bezier(.21,.75,.26,1)'});
+        ],{duration:picture?500:390,easing:'cubic-bezier(.21,.75,.26,1)'});
       }
     }
   },{threshold:.08});
@@ -219,6 +224,13 @@ if (demo && demo.canPlayType('video/mp4')) {
   const control = document.querySelector('#play');
   let pausedByUser = reduced.matches || !!navigator.connection?.saveData;
   let visible = !('IntersectionObserver' in window);
+  let pending;
+  // Keep the first decode away from fast passes through the project.
+  function schedulePlayback() {
+    clearTimeout(pending);
+    if (!visible || document.hidden || gallery.open || pausedByUser) updatePlayback();
+    else pending = setTimeout(updatePlayback, 180);
+  }
   demo.muted = true;
   control.hidden = false;
 
@@ -255,18 +267,7 @@ if (demo && demo.canPlayType('video/mp4')) {
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       visible = entry.intersectionRatio >= .35;
-      updatePlayback();
+      schedulePlayback();
     }, {threshold:[0,.35]}).observe(demo);
   } else updatePlayback();
 }
-const c=document.createElement('canvas')
-c.width=c.height=256
-const ctx=c.getContext('2d'),grain=ctx.createImageData(256,256)
-let seed=137
-for(let i=0;i<grain.data.length;i+=4){
- seed=(seed*16807)%2147483647
- const value=seed%256
- grain.data.set([value,value,value,255],i)
-}
-ctx.putImageData(grain,0,0)
-document.body.style.setProperty('--grain','url('+c.toDataURL()+')')

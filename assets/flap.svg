@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 310" fill="none">
+ <defs>
+  <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#372d2155"/></pattern>
+  <linearGradient id="rim" x2=".2" y2="1"><stop stop-color="#211f1a"/><stop offset=".2" stop-color="#ded8cd"/><stop offset=".55" stop-color="#686258"/><stop offset=".8" stop-color="#d1ccc3"/><stop offset="1" stop-color="#484440"/></linearGradient>
+  <linearGradient id="ink" x2=".6" y2="1"><stop stop-color="#48433c"/><stop offset=".6" stop-color="#24221f"/><stop offset="1" stop-color="#0f0e0d"/></linearGradient>
+  <linearGradient id="amber" x2=".3" y2="1"><stop stop-color="#ff9b44"/><stop offset=".48" stop-color="#ff751d"/><stop offset="1" stop-color="#ee5005"/></linearGradient>
+  <g id="housing" stroke="#1e1a17" stroke-width="1.4">
+   <rect width="122" height="180" rx="12" fill="url(#ink)"/>
+   <rect x="7" y="7" width="108" height="166" rx="7" stroke="#aea598"/>
+   <path d="M0 90H122M61 8V173" stroke="#c7bba6" stroke-dasharray="3 4"/>
+   <circle cx="61" cy="90" r="39" stroke="#9e9585"/><circle cx="61" cy="90" r="29" stroke="#9e9585"/>
+   <circle cx="61" cy="90" r="11" fill="url(#rim)"/><circle cx="61" cy="90" r="5" fill="#151413"/>
+  </g>
+  <g id="pin"><rect x="-4" y="-19" width="9" height="38" rx="2" fill="url(#rim)" stroke="#1a1816"/><path d="M-4 0H5" stroke="#1a1816"/></g>
+ </defs>
+ <rect width="400" height="310" fill="url(#grid)"/>
+ <g stroke="#51483c" stroke-width=".9">
+  <path d="M15 150L378 259M29 43L378 148M29 224L250 290M19 54V237M381 102V285M13 54H25M13 237H25M375 102H387M375 285H387" stroke-dasharray="4 3"/>
+  <path d="M49 71V26H118M209 93V27H266M334 105V57H380"/>
+ </g>
+ <g fill="#322e27" font-family="monospace" font-size="12" font-weight="bold"><text x="49" y="20">01 / FRAME</text><text x="209" y="20">02 / AXLE</text><text x="290" y="51">03 / FLAP</text></g>
+ <g transform="translate(35 78) skewY(-16)">
+  <use href="#housing"/><use href="#housing" x="7" y="4"/><use href="#housing" x="14" y="8"/>
+ </g>
+ <path d="M111 160L280 211" stroke="#1c1a18" stroke-width="9"/><path d="M111 158L280 209" stroke="#afa79b" stroke-width="3"/>
+ <g transform="translate(149 110) skewY(-16)" stroke="#2c2721" stroke-width="1.5">
+  <rect width="122" height="180" rx="10" stroke-width="5"/><rect x="3" y="1" width="122" height="180" rx="10" stroke="url(#rim)" stroke-width="4"/>
+  <path d="M1 90H122" stroke-width="6"/><path d="M1 89H122" stroke="#afa69a"/>
+  <use href="#pin" y="90"/><use href="#pin" x="122" y="90"/>
+ </g>
+ <g transform="translate(244 125) skewY(-16)">
+  <rect width="122" height="180" rx="11" fill="#211e19"/>
+  <rect x="4" y="1" width="122" height="180" rx="11" stroke="#462510" stroke-width="1.5" fill="url(#amber)"/>
+  <path d="M16 147L51 34H79L115 147H90L83 122H47L40 147ZM53 101H77L65 57Z" fill-rule="evenodd" fill="#1c1916"/>
+  <path d="M4 91H126" stroke="#161411" stroke-width="4"/><path d="M4 94H126" stroke="#ffe5af"/>
+  <use href="#pin" x="5" y="91"/><use href="#pin" x="125" y="91"/>
+ </g>
+</svg>
