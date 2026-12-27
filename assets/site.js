@@ -136,6 +136,51 @@ if (gallery?.showModal) {
   gallery.querySelector('button:last-child').onclick = () => gallery.close();
   gallery.onclick = e => {if(e.target===gallery) gallery.close();};
 }
+const demo = document.querySelector('#demo');
+if (demo && demo.canPlayType('video/mp4')) {
+  const control = document.querySelector('#play');
+  let pausedByUser = reduced.matches || !!navigator.connection?.saveData;
+  let visible = !('IntersectionObserver' in window);
+  demo.muted = true;
+  control.hidden = false;
+
+  function updatePlayback() {
+    if (pausedByUser || !visible || document.hidden || gallery.open) {
+      demo.pause();
+      return;
+    }
+    if (!demo.src) demo.src = demo.dataset.src;
+    demo.play().catch(updateLabel);
+  }
+  function updateLabel() {
+    control.classList.toggle('running', !demo.paused);
+    control.textContent = demo.paused ? 'Play demo' : 'Pause demo';
+  }
+  demo.onplay = demo.onpause = updateLabel;
+  demo.onerror = () => {
+    control.hidden = true;
+    const image = new Image();
+    image.src = demo.poster;
+    image.alt = 'Oroquill Today with sample data';
+    demo.replaceWith(image);
+  };
+  control.onclick = () => {
+    pausedByUser = !demo.paused;
+    updatePlayback();
+  };
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) pausedByUser = true;
+    updatePlayback();
+  });
+  document.addEventListener('visibilitychange', updatePlayback);
+  new MutationObserver(updatePlayback).observe(gallery, {attributeFilter:['open']});
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .35;
+      updatePlayback();
+    }, {threshold:[0,.35]}).observe(demo);
+  } else updatePlayback();
+}
 const c=document.createElement('canvas')
 c.width=c.height=256
 const ctx=c.getContext('2d'),grain=ctx.createImageData(256,256)
