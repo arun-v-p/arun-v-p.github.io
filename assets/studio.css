@@ -76,7 +76,7 @@ footer:not(.case footer) {background:radial-gradient(ellipse at 50% 112%,#913505
 .case :is(h2,h3){scroll-margin-top:2em}
 .case figcaption {font-size:.86em;letter-spacing:0}
 @media(prefers-reduced-motion:no-preference){
- .feature {transition:grid-template-columns .65s cubic-bezier(.22,.7,.26,1)}
+
  .layer {transition:translate .42s,filter .4s}
  .engine[data-step="1"] [data-layer="0"],.engine[data-step="2"] [data-layer="0"]{translate:0 -12px}
  .engine[data-step="1"] [data-layer="2"]{translate:0 12px}
@@ -87,9 +87,9 @@ footer:not(.case footer) {background:radial-gradient(ellipse at 50% 112%,#913505
  @keyframes unfold {from{opacity:0;transform:translateY(-6px)}}
 }
 @media(min-width:1050px) and (hover:hover) {
- .mechanism{width:min(29.6vw,505px);align-self:flex-end}
- .feature:has(.engine:hover),.feature:has(.steps :focus-visible){grid-template-columns:minmax(0,1fr) minmax(0,1.09fr)}
- .feature {min-height:min(43vw,784px)}
+
+
+
 }
 @media(max-width:900px) {
  .stack summary{grid-template-columns:1fr auto;row-gap:6px}

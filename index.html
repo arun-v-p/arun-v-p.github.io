@@ -15,10 +15,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/site.css?v=4">
-<script defer src="assets/site.js?v=4"></script>
-<link rel="stylesheet" href="assets/studio.css">
-<script defer src="assets/studio.js"></script>
+<link rel="stylesheet" href="assets/site.css?v=5">
+<script defer src="assets/site.js?v=5"></script>
+<link rel="stylesheet" href="assets/studio.css?v=5">
+<link rel="stylesheet" href="assets/mechanical.css">
+<script defer src="assets/studio.js?v=5"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -41,8 +42,9 @@
   <span class="tile" aria-hidden="true"><span class="face"><b> </b></span></span>
   <span class="tile" aria-hidden="true"><span class="face"><b>P</b></span></span>
 </h1>
-<div class="legend">Computer Science Student<a href="#work" class="line">View projects ↓</a></div>
+<div class="legend">Computer Science Student<a href="#work" class="line">Explore my work ↓</a></div>
 </div>
+<div class="scale" aria-hidden="true"><i></i></div>
 </div>
 <section id="work" class="showcase">
  <div class="eyebrow"><h2 class="label">Selected work</h2><span class="mono">Academic workspace</span></div>
@@ -52,12 +54,20 @@
   <a class="action" href="oroquill.html">Case study <span>↗</span></a>
  </div>
  <article class="feature" aria-label="Explore Oroquill">
-  <figure>
- <video id="demo" muted loop playsinline preload="none" width="2016" height="1400" poster="assets/oroquill-today.png" data-src="assets/oroquill-demo.mp4" aria-label="Oroquill demo showing Today, Timetable and Calendar with sample data"></video>
- <figcaption class="mono"><button id="play" aria-controls="demo" type="button" hidden>Play demo</button><a href="assets/oroquill-today.png" aria-label="Preview Oroquill screenshots">Preview ↗</a></figcaption>
+  <div class="story">
+   <div class="question">
+    <span class="mono">01 &nbsp; / &nbsp; Planning a day</span>
+    <h4>Where can I fit <em>40 minutes?</em></h4>
+    <p>Revision ends at 5:35 pm. Study group starts at 8:30 pm. Can I finish a lab report in between?</p>
+    <p>Oroquill draws scheduled time as ridges. The valleys show the gaps. A task stays off the timeline until it has a start time.</p>
+    <a class="line" href="https://arun-v-p.github.io/Oroquill/?demo">Try the live demo ↗</a>
+   </div>
+   <figure>
+ <div class="lens"><video id="demo" muted loop playsinline preload="none" width="2016" height="1400" poster="assets/oroquill-today.png" data-src="assets/oroquill-demo.mp4" aria-label="Oroquill demo showing Today, Timetable and Calendar with sample data"></video></div>
+ <figcaption class="mono"><button id="play" aria-controls="demo" type="button" hidden>Play demo</button><a href="assets/oroquill-today.png" aria-label="Preview Oroquill screenshots">Screenshots ↗</a></figcaption>
  </figure>
+  </div>
   <section class="engine" aria-label="Engineering details">
-   <div class="caption mono">Under the hood</div>
    <div class="apparatus" aria-hidden="true">
     <svg viewBox="0 0 420 300" fill="none">
      <defs>
@@ -83,6 +93,7 @@
     </svg>
    </div>
    <div class="mechanism">
+    <div class="caption mono">02 &nbsp; / &nbsp; Under the hood</div><h4>Where does my work <em>go?</em></h4>
     <div class="steps" role="group" aria-label="Data handling">
      <button aria-pressed="true">Sign-in</button><button aria-pressed="false">Storage</button><button aria-pressed="false">Backup</button>
     </div>
@@ -91,15 +102,17 @@
     <p hidden>Records and attachments stay in the browser. Oroquill uses localStorage and IndexedDB.</p>
     <p hidden>Cloud sync is off in v1. Export a ZIP from Settings to move your work to another device.</p>
     </div>
+    <a class="line" href="oroquill.html#storage">Explore the storage model ↗</a>
    </div>
   </section>
  </article>
- <div class="project-foot"><span class="mono">React · TypeScript · IndexedDB</span><a href="https://arun-v-p.github.io/Oroquill/?demo">Try demo ↗</a><a href="https://github.com/arun-v-p/Oroquill">Source code ↗</a></div>
+ <div class="project-foot"><span class="mono">React · TypeScript · IndexedDB</span><a href="oroquill.html#lanes">Try the layout example ↗</a><a href="https://github.com/arun-v-p/Oroquill">Source code ↗</a></div>
 </section>
 <section id="about" class="profile">
- <div><h2 class="label">About</h2></div>
+ <div><h2 class="label">About</h2><svg id="gears" viewBox="0 0 320 224" aria-hidden="true"></svg></div>
  <div class="bio">
-  <p>I’m Arun, a computer science student at KTU. I’m interested in backend engineering and designing tools for everyday problems.</p>
+  <p>I’m Arun, a computer science student at KTU interested in backend engineering.</p>
+  <p class="example">Building Oroquill meant deciding what belongs to an account, what stays in the browser and how a student can move their work to another device.</p>
   <p class="example">I’m looking for a backend or full-stack internship where I can build and ship reliable software.</p>
   <a class="line" href="mailto:ar7vp02@gmail.com">Get in touch ↗</a>
  </div>
@@ -109,15 +122,15 @@
   <svg id="plot" viewBox="0 0 400 280" fill="none" aria-hidden="true"></svg>
  </div>
  <div class="stack">
-  <details open><summary>Languages<span>Python, Java, TypeScript</span></summary><a href="oroquill.html#revision">How revision dates are calculated ↗</a></details>
-  <details><summary>Web<span>React</span></summary><a href="oroquill.html#today">Explore the daily timeline ↗</a></details>
-  <details><summary>Data<span>SQL, PostgreSQL, IndexedDB</span></summary><a href="oroquill.html#storage">How local profiles work ↗</a></details>
-  <details><summary>Tools<span>Git</span></summary><a href="https://github.com/arun-v-p/arun-v-p.github.io/commits/main/">Portfolio commit history ↗</a></details>
+  <details open><summary>Languages<span>Python, Java, TypeScript</span></summary><a href="https://github.com/arun-v-p/Oroquill/blob/68af1ca3e2f0aa173c360b96190eb87871035558/src/features/revision/schedule.ts">TypeScript · Revision scheduling ↗</a></details>
+  <details><summary>Web<span>React</span></summary><a href="https://github.com/arun-v-p/Oroquill/blob/68af1ca3e2f0aa173c360b96190eb87871035558/src/pages/TodayPage.tsx">React · The Today view ↗</a></details>
+  <details><summary>Data<span>SQL, PostgreSQL, IndexedDB</span></summary><a href="https://github.com/arun-v-p/Oroquill/blob/68af1ca3e2f0aa173c360b96190eb87871035558/src/store/snapshotDb.ts">IndexedDB · Local snapshots ↗</a></details>
+  <details><summary>Tools<span>Git</span></summary><a href="https://github.com/arun-v-p/arun-v-p.github.io/commits/main/">Git · Portfolio history ↗</a></details>
  </div>
 </section>
 </main>
 <footer id="contact"><div class="inner">
- <div class="reach">
+ <div class="reach"><div class="scale" aria-hidden="true"><i></i></div>
   <h2 class="label">Get in touch</h2>
   <div class="sign" aria-hidden="true"><div class="hello">
   <span class="tile" aria-hidden="true"><span class="face"><b>H</b></span></span>

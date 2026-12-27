@@ -72,7 +72,7 @@ async function flip(tile, next, duration) {
 // The name remains the accessible heading, regardless of the visual state.
 const board = document.querySelector('#nameboard');
 const cycle = document.querySelector('.cycle');
-const states = ['ARUN V P', '  CODE. ', ' BUILD. ', '  SHIP. '];
+const states = ['ARUN V P', ' I BUILD', 'WEB APPS'];
 let cycling = false;
 let changing = false;
 let sequence = 0;
@@ -129,7 +129,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       }));
       if (run !== sequence) return;
       changing = false;
-      timer = setTimeout(() => display((index + 1) % states.length, run), index === 0 ? 5500 : 2600);
+      timer = setTimeout(() => display((index + 1) % states.length, run), index === 0 ? 10200 : 2150);
     }
 
     function syncBoard() {
@@ -180,7 +180,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       }
     }
   },{threshold:.08});
-  document.querySelectorAll('.hello,.legend,.project-intro,figure,.engine,.bio,.stack,.row > *, .reach h2')
+  document.querySelectorAll('.hello,.legend,.project-intro,.case figure,.question,.mechanism,.bio,.stack,.row > *, .reach h2')
     .forEach(el => observer.observe(el));
   document.querySelectorAll('.tile').forEach(tile => {
     tile.addEventListener('pointerenter',e => { if(e.pointerType==='mouse') turn(tile); });
