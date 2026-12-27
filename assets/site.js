@@ -31,6 +31,12 @@ if (sound && window.AudioContext) {
   };
 }
 
+function setGlyph(face, glyph) {
+  face.firstElementChild.textContent = glyph;
+  face.classList.toggle('blank', glyph === ' ');
+  face.classList.toggle('accent', glyph === '.');
+}
+
 // Stationary lower half covers the next glyph until the incoming flap lands.
 async function flip(tile, next, duration) {
   const face = tile.firstElementChild;
@@ -38,7 +44,7 @@ async function flip(tile, next, duration) {
   bottom.classList.add('lower');
   const out = face.cloneNode(true);
   out.classList.add('upper', 'flap');
-  face.firstElementChild.textContent = next;
+  setGlyph(face, next);
   const incoming = face.cloneNode(true);
   incoming.classList.add('lower', 'flap');
   tile.append(bottom, out, incoming);
@@ -55,7 +61,7 @@ async function flip(tile, next, duration) {
   ], {delay:half, duration:half, easing:'ease-out', fill:'both'});
   try {
     await Promise.all([lift.finished,land.finished]);
-    clickSound();
+    if (incoming.isConnected && !reduced.matches) clickSound();
   } finally {
     bottom.remove();
     out.remove();
@@ -63,28 +69,100 @@ async function flip(tile, next, duration) {
   }
 }
 
+// The name remains the accessible heading, regardless of the visual state.
+const board = document.querySelector('#nameboard');
+const cycle = document.querySelector('.cycle');
+const states = ['ARUN V P', '  CODE. ', ' BUILD. ', '  SHIP. '];
+let cycling = false;
+let changing = false;
+let sequence = 0;
 const busy = new WeakSet();
 async function turn(tile, entrance = false) {
   if (busy.has(tile) || reduced.matches || document.hidden) return;
-  busy.add(tile);
+  const hero = tile.parentElement === board;
+  if (hero && (!cycling || changing)) return;
+  const run = sequence;
   const letter = tile.firstElementChild.firstElementChild;
   const target = letter.textContent;
+  if (target === ' ') return;
+  busy.add(tile);
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ.';
   const index = chars.indexOf(target);
   const at = offset => chars[(index + chars.length + offset) % chars.length];
   try {
     if (entrance) letter.textContent = at(-3);
     for (const glyph of entrance ? [at(-2),at(-1),target] : [at(1),target]) {
-      if (reduced.matches || document.hidden) break;
+      if (reduced.matches || document.hidden || (hero && run !== sequence)) break;
       await flip(tile, glyph, entrance ? 174 : 215);
     }
   } finally {
-    letter.textContent = target;
+    if (!hero || run === sequence) setGlyph(tile.firstElementChild, target);
     busy.delete(tile);
   }
 }
 
 if ('IntersectionObserver' in window && Element.prototype.animate) {
+  if (board) {
+    const tiles = [...board.children];
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    let visible = false;
+    let paused = false;
+    let timer;
+
+    async function display(index, run, entrance = false) {
+      if (run !== sequence) return;
+      changing = true;
+      await Promise.all(tiles.map(async (tile, i) => {
+        await wait(i * 78);
+        while (run === sequence && busy.has(tile)) await wait(25);
+        if (run !== sequence) return;
+        const face = tile.firstElementChild;
+        const next = states[index][i];
+        if (entrance && next !== ' ') {
+          const code = next.charCodeAt(0) - 65;
+          setGlyph(face, String.fromCharCode(65 + (code + 24) % 26));
+          await flip(tile, String.fromCharCode(65 + (code + 25) % 26), 160);
+        }
+        if (run === sequence && face.textContent !== next) {
+          await flip(tile, next, entrance ? 185 : 255);
+        }
+      }));
+      if (run !== sequence) return;
+      changing = false;
+      timer = setTimeout(() => display((index + 1) % states.length, run), index === 0 ? 5500 : 2600);
+    }
+
+    function syncBoard() {
+      cycle.hidden = reduced.matches;
+      const active = visible && !paused && !document.hidden && !reduced.matches;
+      if (active === cycling) return;
+      cycling = active;
+      sequence++;
+      clearTimeout(timer);
+      if (active) {
+        display(0, sequence, true);
+      } else {
+        for (const tile of tiles) {
+          tile.getAnimations({subtree:true}).forEach(animation => animation.finish());
+          tile.querySelectorAll('.upper,.lower').forEach(layer => layer.remove());
+          setGlyph(tile.firstElementChild, states[0][tiles.indexOf(tile)]);
+        }
+      }
+    }
+    cycle.onclick = () => {
+      paused = !paused;
+      cycle.classList.toggle('stopped', paused);
+      cycle.textContent = paused ? 'Play' : 'Pause';
+      cycle.setAttribute('aria-label', paused ? 'Play display' : 'Pause display');
+      syncBoard();
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .4;
+      syncBoard();
+    }, {threshold:[0,.4]}).observe(board);
+    document.addEventListener('visibilitychange', syncBoard);
+    reduced.addEventListener('change', syncBoard);
+  }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -102,7 +180,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       }
     }
   },{threshold:.08});
-  document.querySelectorAll('.hero h1,.hello,.legend,.info,figure,.row > *, .reach > div:first-child')
+  document.querySelectorAll('.hello,.legend,.info,figure,.row > *, .reach > div:first-child')
     .forEach(el => observer.observe(el));
   document.querySelectorAll('.tile').forEach(tile => {
     tile.addEventListener('pointerenter',e => { if(e.pointerType==='mouse') turn(tile); });
