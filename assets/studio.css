@@ -27,8 +27,7 @@ body { overflow-x:clip }
 .action:hover,.action:focus-visible {background:var(--paper);color:var(--ink);text-decoration:none}
 .feature {display:grid;grid-template-columns:minmax(0,1.53fr) minmax(0,1fr);gap:clamp(12px,1.5vw,32px);margin:0;align-items:stretch}
 .feature figure,.engine {border-radius:12px;min-width:0;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.feature figure {padding:5.2% 5.2% 0;background:radial-gradient(ellipse at 68% 13%,#bfd0ac,transparent 65%),linear-gradient(155deg,#729789,#285651 73%,#16302d)}
-.feature figure::before {content:"";position:absolute;inset:-35%;background:repeating-radial-gradient(ellipse at 25% 30%,transparent 0 13px,#fff3 14px,transparent 15px);transform:rotate(-33deg) scaleY(.56);pointer-events:none}
+.feature figure {padding:5.2% 5.2% 0;background:repeating-radial-gradient(ellipse at 14% 15%,transparent 0 14px,#ffffff24 15px,transparent 16px),radial-gradient(ellipse at 68% 13%,#bfd0ac,transparent 65%),linear-gradient(155deg,#729789,#285651 73%,#16302d)}
 .feature figure video {margin-block:auto}
 .feature figure video,.feature figure img {position:relative;border-radius:6px;box-shadow:0 1vw 2.8vw -1vw #071d19}
 .feature figcaption {margin:0;min-height:clamp(68px,5.6vw,105px);color:white}

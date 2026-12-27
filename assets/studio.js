@@ -4,6 +4,7 @@ const steps = [...engine.querySelectorAll('.steps button')];
 const panels = engine.querySelectorAll('.mechanism p');
 const layers = engine.querySelectorAll('.layer');
 function selectStep(index) {
+  if (engine.dataset.step === String(index)) return;
   engine.dataset.step = index;
   steps.forEach((button,i) => {
     button.setAttribute('aria-pressed', i === index);
@@ -14,6 +15,14 @@ function selectStep(index) {
 steps.forEach((button,i) => {
   button.setAttribute('aria-controls', panels[i].id = 'explanation-' + i);
   button.addEventListener('click', () => selectStep(i));
+  button.addEventListener('keydown', e => {
+    if (!['ArrowRight','ArrowLeft','Home','End'].includes(e.key)) return;
+    e.preventDefault();
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? steps.length-1 :
+      (i+steps.length+(e.key === 'ArrowRight'?1:-1))%steps.length;
+    steps[next].focus();
+    selectStep(next);
+  });
   button.addEventListener('pointerenter', e => {
     if (e.pointerType === 'mouse' && matchMedia('(hover:hover)').matches) selectStep(i);
   });
@@ -51,8 +60,8 @@ function diagram(i) {
     <use href="#screw" x="13" y="267"/><use href="#screw" x="387" y="267"/>
     <g class="traces" stroke="#ff913e" stroke-width="3" stroke-linejoin="round">${diagrams[i]}</g>
     <g text-anchor="middle">${boxes}<text class="legend-text" x="200" y="266" fill="#eee7da">${legends[i]}</text></g>`;
-  if (!reduced.matches && i !== 0) {
-    plot.querySelector('.traces').animate([{opacity:.3},{opacity:1}],{duration:300});
+  if (!reduced.matches && plotted >= 0) {
+    plot.querySelector('.traces').animate([{opacity:.35},{opacity:1}],{duration:240});
   }
 }
 const plotHome = plot.parentElement;

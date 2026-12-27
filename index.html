@@ -17,11 +17,11 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/site.css?v=6">
-<script defer src="assets/site.js?v=6"></script>
-<link rel="stylesheet" href="assets/studio.css?v=6">
-<link rel="stylesheet" href="assets/mechanical.css?v=7">
-<script defer src="assets/studio.js?v=6"></script>
+<link rel="stylesheet" href="assets/site.css?v=8">
+<script defer src="assets/site.js?v=8"></script>
+<link rel="stylesheet" href="assets/studio.css?v=8">
+<link rel="stylesheet" href="assets/mechanical.css?v=8">
+<script defer src="assets/studio.js?v=8"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -65,7 +65,13 @@
     <a class="line" href="https://arun-v-p.github.io/Oroquill/?demo">Try the live demo ↗</a>
    </div>
    <figure>
- <div class="lens"><video id="demo" muted loop playsinline preload="none" width="2016" height="1400" poster="assets/oroquill-today.png" data-src="assets/oroquill-demo.mp4" aria-label="Oroquill demo showing Today, Timetable and Calendar with sample data"></video></div>
+ <div class="lens">
+  <picture>
+   <source media="(max-width:540px)" srcset="assets/oroquill-phone.png">
+   <img loading="lazy" decoding="async" width="1440" height="1000" src="assets/oroquill-today.png" alt="">
+  </picture>
+  <video id="demo" muted loop playsinline preload="none" width="2016" height="1400" data-src="assets/oroquill-demo.mp4" data-phone="assets/oroquill-phone.mp4" aria-label="Oroquill demo showing Today, Timetable and Calendar with sample data"></video>
+ </div>
  <figcaption class="mono"><button id="play" aria-controls="demo" type="button" hidden>Play demo</button><a href="assets/oroquill-today.png" aria-label="Screenshots of Oroquill">Screenshots ↗</a></figcaption>
  </figure>
   </div>
@@ -153,6 +159,6 @@
 </nav>
 <dialog aria-label="Oroquill with sample data">
  <div class="toolbar"><button aria-pressed="true">Today</button><button aria-pressed="false">Timetable</button><button aria-pressed="false">Calendar</button><button aria-label="Close preview">Close ×</button></div>
- <img width="1440" height="1000" src="assets/oroquill-today.png" alt="Oroquill Today with sample data">
+ <img loading="lazy" decoding="async" width="1440" height="1000" src="assets/oroquill-today.png" alt="Oroquill Today with sample data">
 </dialog>
 </body></html>

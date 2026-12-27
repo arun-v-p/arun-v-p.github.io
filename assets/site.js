@@ -185,7 +185,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       }
     }
   },{threshold:.08});
-  document.querySelectorAll('.hello,.legend,.project-intro,.case figure,.question,.mechanism,.bio,.stack,.row > *, .reach h2')
+  document.querySelectorAll('.hello,.case figure,.bio,.stack,.row > *, .reach h2')
     .forEach(el => observer.observe(el));
   document.querySelectorAll('.tile').forEach(tile => {
     tile.addEventListener('pointerenter',e => { if(e.pointerType==='mouse') turn(tile); });
@@ -215,7 +215,17 @@ if (gallery?.showModal) {
       gallery.showModal();
     };
   });
-  tabs.forEach((tab,i) => tab.onclick = () => show(i));
+  tabs.forEach((tab,i) => {
+    tab.onclick = () => show(i);
+    tab.onkeydown = event => {
+      const next = {ArrowRight:(i+1)%tabs.length, ArrowLeft:(i+tabs.length-1)%tabs.length,
+                    Home:0, End:tabs.length-1}[event.key];
+      if (!Number.isInteger(next)) return;
+      event.preventDefault();
+      tabs[next].focus();
+      show(next);
+    };
+  });
   gallery.querySelector('button:last-child').onclick = () => gallery.close();
   gallery.onclick = e => {if(e.target===gallery) gallery.close();};
 }
@@ -225,12 +235,23 @@ if (demo && demo.canPlayType('video/mp4')) {
   let pausedByUser = reduced.matches || !!navigator.connection?.saveData;
   let visible = !('IntersectionObserver' in window);
   let pending;
-  // Keep the first decode away from fast passes through the project.
+  const portrait = matchMedia('(max-width:540px)');
+  // Avoid starting a network request and decoder in the middle of a scroll.
   function schedulePlayback() {
     clearTimeout(pending);
-    if (!visible || document.hidden || gallery.open || pausedByUser) updatePlayback();
-    else pending = setTimeout(updatePlayback, 180);
+    if (!visible || document.hidden || gallery.open || pausedByUser || demo.src) updatePlayback();
+    else pending = setTimeout(updatePlayback, 150);
   }
+  addEventListener('scroll', () => {
+    if (visible && !demo.src && !pausedByUser) schedulePlayback();
+  }, {passive:true});
+  portrait.addEventListener('change', () => {
+    demo.pause();
+    demo.classList.remove('ready');
+    demo.removeAttribute('src');
+    demo.load();
+    schedulePlayback();
+  });
   demo.muted = true;
   control.hidden = false;
 
@@ -239,7 +260,7 @@ if (demo && demo.canPlayType('video/mp4')) {
       demo.pause();
       return;
     }
-    if (!demo.src) demo.src = demo.dataset.src;
+    if (!demo.src) demo.src = portrait.matches ? demo.dataset.phone : demo.dataset.src;
     demo.play().catch(updateLabel);
   }
   function updateLabel() {
@@ -247,12 +268,10 @@ if (demo && demo.canPlayType('video/mp4')) {
     control.textContent = demo.paused ? 'Play demo' : 'Pause demo';
   }
   demo.onplay = demo.onpause = updateLabel;
+  demo.onplaying = () => demo.classList.add('ready');
   demo.onerror = () => {
     control.hidden = true;
-    const image = new Image();
-    image.src = demo.poster;
-    image.alt = 'Oroquill Today with sample data';
-    demo.replaceWith(image);
+    demo.classList.remove('ready');
   };
   control.onclick = () => {
     pausedByUser = !demo.paused;
