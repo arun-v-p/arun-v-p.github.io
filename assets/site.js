@@ -1,4 +1,16 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+// Only carry the title between pages when it is actually in view.
+addEventListener('pageswap', event => {
+  const transition = event.viewTransition;
+  if (!transition) return;
+  const target = event.activation?.entry.url;
+  const title = document.querySelector('.case header h1, .project-intro h3');
+  const rect = title?.getBoundingClientRect();
+  if (!rect || rect.bottom <= 0 || rect.top >= innerHeight ||
+      (target && new URL(target).hash && new URL(target).hash !== '#work')) {
+    transition.skipTransition();
+  }
+});
 const sound = document.querySelector('.sound');
 let audio, noise, enabled = false;
 
@@ -119,7 +131,18 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
     let visible = false;
     let paused = false;
     let timer;
-    let opening = !location.hash && !matchMedia('(max-width:760px)').matches;
+    const compact = matchMedia('(max-width:760px)');
+    let opening = !location.hash;
+    let arrival;
+    function seatBoard() {
+      // Move the already composited board as one piece on small screens.
+      // Individual translate leaves the scroll timeline's transform intact.
+      arrival = board.parentElement.animate([
+        {translate:'0 -12px'}, {translate:'0 1px',offset:.72}, {translate:'0 0'}
+      ],{duration:355,easing:'cubic-bezier(.2,.68,.28,1)'});
+      arrival.onfinish = finishOpening;
+      holdName();
+    }
     function showName() {
       changing = false;
       tiles.forEach((tile,i) => {
@@ -136,6 +159,11 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       if (!opening) return;
       opening = false;
       removeEventListener('scroll', finishOpening);
+      if (arrival) {
+        arrival.cancel();
+        arrival = null;
+        return;
+      }
       if (!cycling || !changing) return;
       sequence++; // Invalidate the staggered callbacks before removing the active flaps.
       showName();
@@ -175,7 +203,8 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       sequence++;
       clearTimeout(timer);
       if (active) {
-        if (opening) display(0, sequence, true);
+        if (opening && compact.matches) seatBoard();
+        else if (opening) display(0, sequence, true);
         else holdName();
       } else {
         finishOpening();

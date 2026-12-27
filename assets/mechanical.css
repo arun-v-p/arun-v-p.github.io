@@ -169,6 +169,32 @@
 @media(prefers-reduced-motion:no-preference){
  .steps button::after,.action span,.toolbar button,.controls button,.feature figure a,.lens video {transition:transform .18s ease-out,background-color .18s,opacity .18s}
  .action:is(:hover,:focus-visible) span {transform:translate(2px,-2px)}
- .toolbar button:active,.controls button:active,.action:active {transform:translateY(1px)}
  .steps button {transition:color .16s}
+}
+
+/* Share the project heading across same-origin document navigations. */
+.case header h1 {width:fit-content}
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition {navigation:auto}
+  :root:active-view-transition :is(.project-intro h3,.case header h1) {view-transition-name:oroquill}
+  ::view-transition-group(oroquill) {
+    animation-duration:440ms;
+    animation-timing-function:cubic-bezier(.22,.78,.2,1);
+  }
+  ::view-transition-old(oroquill),::view-transition-new(oroquill) {
+    height:100%;object-fit:fill;animation-duration:320ms;
+  }
+  ::view-transition-group(root) {animation-duration:300ms}
+  .rail a::before {
+    content:"";position:absolute;left:0;width:22%;height:2px;top:48%;
+    background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .2s;
+  }
+  .rail a[aria-current]::before {background:var(--orange);transform:scaleX(1)}
+  .rail a:is(:hover,:focus-visible) em {animation:slideLabel .17s ease-out}
+  .action:active,.controls button:active,.toolbar button:active {translate:0 1px}
+  .action,.controls button,.toolbar button {transition:translate .12s,background-color .18s,color .18s}
+  .mark i {transition:transform .21s ease-out}
+  .brand:is(:hover,:focus-visible) i:first-child {transform:translateY(.4em)}
+  .brand:is(:hover,:focus-visible) i:last-child {transform:translateY(-.4em)}
+  @keyframes slideLabel {from{opacity:0;transform:translateX(-6px)}}
 }

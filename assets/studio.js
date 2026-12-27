@@ -45,7 +45,7 @@ const nodes = [
  []
 ];
 const legends = ['Revision planner','React view','Browser storage','Git branches · example'];
-function diagram(i) {
+function diagram(i, animate) {
   const boxes = nodes[i].map(([x,y,label,accent])=>`<g transform="translate(${x} ${y})">
     <rect x="-55" y="-20" width="110" height="45" rx="6" fill="#090908"/>
     <rect x="-55" y="-22" width="110" height="42" rx="6" fill="url(#${accent?'copper':'key'})" stroke="#eee5d966"/>
@@ -60,8 +60,15 @@ function diagram(i) {
     <use href="#screw" x="13" y="267"/><use href="#screw" x="387" y="267"/>
     <g class="traces" stroke="#ff913e" stroke-width="3" stroke-linejoin="round">${diagrams[i]}</g>
     <g text-anchor="middle">${boxes}<text class="legend-text" x="200" y="266" fill="#eee7da">${legends[i]}</text></g>`;
-  if (!reduced.matches && plotted >= 0) {
-    plot.querySelector('.traces').animate([{opacity:.35},{opacity:1}],{duration:240});
+  if (animate && !reduced.matches) {
+    const trace = plot.querySelector('.traces path');
+    trace.setAttribute('pathLength','1');
+    trace.animate([{strokeDashoffset:'1',strokeDasharray:'1 1'},
+      {strokeDashoffset:'0',strokeDasharray:'1 1'}], {duration:320,easing:'ease-out'});
+    plot.querySelectorAll('g[text-anchor] > g, .traces circle').forEach((part, order) => {
+      part.animate([{translate:'0 -7px',opacity:0},{translate:'0 1px',opacity:1,offset:.76},
+        {translate:'0 0',opacity:1}], {duration:215,delay:order*35,fill:'backwards',easing:'ease-out'});
+    });
   }
 }
 const plotHome = plot.parentElement;
@@ -77,8 +84,8 @@ let plotted = -1;
 function renderSelection() {
   const selected = skills.findIndex(item=>item.open);
   if (selected >= 0 && plotted !== selected) {
+    diagram(selected, plotted >= 0);
     plotted = selected;
-    diagram(selected);
   }
 }
 const prepareDiagram = new IntersectionObserver(([entry])=>{
