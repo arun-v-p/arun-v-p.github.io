@@ -99,6 +99,8 @@
  #about>div:first-child {display:flex;justify-content:space-between;align-items:center}
  .cutaway {width:44%;margin:0}
  #plot {width:min(100%,360px);margin:0 0 1.25em}
+ /* Constrain the diagram until the breakpoint listener moves it into the active skill. */
+ #skills > div:first-child > #plot {max-width:34%}
  .profile {padding:42px 0}
  .stack summary {padding:.85em 0}
  .feature figcaption {font-size:12px}
