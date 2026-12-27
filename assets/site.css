@@ -100,7 +100,12 @@ button{font:inherit;color:inherit;background:none;cursor:pointer;border:none;pad
 .face.flap{backface-visibility:hidden;transform-origin:50% 50%}
 img{height:auto}
 figure{overflow:hidden}
-.feature figure a{cursor:zoom-in}
+.feature figure a{background:#ff761f;color:#181310;padding:0 1em;min-height:44px;display:inline-flex;align-items:center;font-weight:800;white-space:nowrap}
+.feature figure a::after{content:"";position:absolute;inset:0;cursor:zoom-in}
+.feature figure a:is(:hover,:focus-visible){background:#fffbef;text-decoration:underline}
+.feature figure a:focus-visible{outline-color:#ff761f}
+.feature figcaption{gap:.6em}
+#about .example{font-size:clamp(18px,1.7vw,30px);line-height:1.42;letter-spacing:-.02em;font-weight:500;margin-top:1.25em;max-width:48ch;text-wrap:pretty}
 .toolbar{display:flex;align-items:center;gap:1.5em;padding:0 0 .9em}
 .toolbar button{min-height:36px}
 .toolbar button:last-child{margin-left:auto}
