@@ -15,8 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/site.css?v=4">
+<script defer src="assets/site.js?v=4"></script>
+<link rel="stylesheet" href="assets/studio.css">
 </head>
 <body class="case">
 <header>
@@ -26,13 +27,13 @@
 <div class="actions"><a class="line" href="https://arun-v-p.github.io/Oroquill/?demo">Try demo ↗</a><a class="line" href="https://arun-v-p.github.io/Oroquill/">Open app ↗</a></div>
 </header>
 <main>
-<section class="row"><h2 class="label">Reading the day</h2>
+<section class="row" id="today"><h2 class="label">Reading the day</h2>
 <article><p>Between a revision session and an evening class, is there time to finish a lab report? A task list tells you what’s left. Answering that question also takes a schedule.</p>
 <p>Oroquill’s Today view draws scheduled blocks as ridges, open intervals as valleys and deadlines as orange flags. Tasks without a start time stay below the timeline, so an estimate of 40 minutes never looks like a booking.</p></article></section>
 <figure><a href="assets/oroquill-today.png"><img width="1440" height="1000" src="assets/oroquill-today.png" alt="Today shows revision at 5 pm, a study group at 8:30 pm and a problem set due at 11:59 pm"></a><figcaption>Today · Public demo with sample data</figcaption></figure>
 <section class="row"><h2 class="label">Planning a week</h2><article>
 <h3>Recurring classes</h3><p>The timetable positions classes by start time and duration. A lab starting at half past the hour sits between hour marks, and overlapping sessions share the available width.</p>
-<h3>Exam revision</h3><p>The planner uses local calendar dates to distribute one session per selected subject across the days before an exam. If there aren’t enough days, it reports the shortfall. It doesn’t check for class conflicts, so students can move individual sessions after reviewing the plan.</p>
+<h3 id="revision">Exam revision</h3><p>The planner uses local calendar dates to distribute one session per selected subject across the days before an exam. If there aren’t enough days, it reports the shortfall. It doesn’t check for class conflicts, so students can move individual sessions after reviewing the plan.</p>
 </article></section>
 <figure><a href="assets/oroquill-timetable.png"><img width="1440" height="1000" src="assets/oroquill-timetable.png" alt="Oroquill weekly timetable of classes and study sessions" loading="lazy"></a><figcaption>Timetable · Public demo with sample classes</figcaption></figure>
 <section class="row"><h2 class="label">Dates and deadlines</h2><article>
@@ -40,7 +41,7 @@
 <p>Exam dates stay in local time. This avoids a conversion through UTC that could shift an exam to the previous calendar day.</p>
 </article></section>
 <figure><a href="assets/oroquill-calendar.png"><img width="1440" height="1000" src="assets/oroquill-calendar.png" alt="Oroquill academic calendar in month view" loading="lazy"></a><figcaption>Calendar · Public demo with sample events</figcaption></figure>
-<section class="row"><h2 class="label">Storage and access</h2><article>
+<section class="row"><h2 id="storage" class="label">Storage and access</h2><article>
 <h3>Demo or personal workspace</h3><p>The public demo lets visitors explore sample data without signing in. Edits disappear on refresh or exit. A personal workspace requires sign-in through Supabase.</p>
 <h3>Keeping records local</h3><p>The React and TypeScript app keeps separate browser profiles for signed-in users using localStorage and IndexedDB. Records and attachments stay in that browser. Cloud record sync is disabled in v1.</p>
 <h3>Moving between devices</h3><p>Signing in elsewhere won’t bring over a semester’s work. To transfer it, export a ZIP backup from Settings and import it on the other device. Keep a copy before clearing browser data.</p>

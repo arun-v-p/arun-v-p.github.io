@@ -180,14 +180,14 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       }
     }
   },{threshold:.08});
-  document.querySelectorAll('.hello,.legend,.info,figure,.row > *, .reach > div:first-child')
+  document.querySelectorAll('.hello,.legend,.project-intro,figure,.engine,.bio,.stack,.row > *, .reach h2')
     .forEach(el => observer.observe(el));
   document.querySelectorAll('.tile').forEach(tile => {
     tile.addEventListener('pointerenter',e => { if(e.pointerType==='mouse') turn(tile); });
     tile.addEventListener('pointerdown',() => turn(tile));
   });
   reduced.addEventListener('change',() => {
-    if (reduced.matches) document.getAnimations().forEach(a => a.finish());
+    if (reduced.matches) document.getAnimations().forEach(a => { if (Number.isFinite(a.effect?.getComputedTiming().endTime)) a.finish(); });
   });
 }
 

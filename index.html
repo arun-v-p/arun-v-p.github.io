@@ -15,19 +15,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/site.css?v=3">
-<script defer src="assets/site.js?v=3"></script>
+<link rel="stylesheet" href="assets/site.css?v=4">
+<script defer src="assets/site.js?v=4"></script>
+<link rel="stylesheet" href="assets/studio.css">
+<script defer src="assets/studio.js"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
-<main id="top">
-<div class="hero">
+<main>
+<div class="hero" id="top">
 <header><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Arun V P</a>
 <div class="controls">
  <button class="cycle" aria-controls="nameboard" aria-label="Pause display" hidden>Pause</button>
  <button class="sound" aria-pressed="false" aria-label="Mechanical click sound" hidden>Sound off</button>
 </div>
-<nav><a href="#work">Work</a><a href="#about">About</a><a href="https://github.com/arun-v-p">GitHub ↗</a><a href="#contact">Contact ↓</a></nav></header>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="https://github.com/arun-v-p">GitHub ↗</a><a href="#contact">Contact ↓</a></nav></header>
 <div class="center">
 <h1 id="nameboard" aria-label="Arun V P">
   <span class="tile" aria-hidden="true"><span class="face"><b>A</b></span></span>
@@ -42,50 +44,98 @@
 <div class="legend">Computer Science Student<a href="#work" class="line">View projects ↓</a></div>
 </div>
 </div>
-<div class="work" id="work"><h2 class="label">Selected projects</h2><div class="project"><strong>Oroquill</strong><small>A local-first academic workspace</small></div><a class="line" href="oroquill.html">Case study ↗</a></div>
-<article class="feature">
- <div class="info">
- <span class="mono">01 / Web app</span>
- <p>See where classes and deadlines fall, then find time for revision.</p>
- <div class="tech">React · TypeScript · IndexedDB</div>
- <div class="links"><a class="line" href="https://arun-v-p.github.io/Oroquill/?demo">Try demo ↗</a><a class="line" href="https://github.com/arun-v-p/Oroquill">Source code ↗</a></div>
+<section id="work" class="showcase">
+ <div class="eyebrow"><h2 class="label">Selected work</h2><span class="mono">Academic workspace</span></div>
+ <div class="project-intro">
+  <h3>Oroquill<span>.</span></h3>
+  <p>A local-first planner for classes, deadlines and revision.</p>
+  <a class="action" href="oroquill.html">Case study <span>↗</span></a>
  </div>
- <figure>
+ <article class="feature" aria-label="Explore Oroquill">
+  <figure>
  <video id="demo" muted loop playsinline preload="none" width="2016" height="1400" poster="assets/oroquill-today.png" data-src="assets/oroquill-demo.mp4" aria-label="Oroquill demo showing Today, Timetable and Calendar with sample data"></video>
  <figcaption class="mono"><button id="play" aria-controls="demo" type="button" hidden>Play demo</button><a href="assets/oroquill-today.png" aria-label="Preview Oroquill screenshots">Preview ↗</a></figcaption>
  </figure>
-</article>
-<section class="row" id="about">
-<h2 class="label">About</h2>
-<div>
- <p>I’m Arun, a computer science student at KTU. I’m interested in backend engineering and designing tools for everyday problems.</p>
- <p class="example">I’m looking for a backend or full-stack internship where I can build and ship reliable software.</p>
-</div>
+  <section class="engine" aria-label="Engineering details">
+   <div class="caption mono">Under the hood</div>
+   <div class="apparatus" aria-hidden="true">
+    <svg viewBox="0 0 420 300" fill="none">
+     <defs>
+      <linearGradient id="metal" x2="1" y2=".5"><stop stop-color="#f6f1e8"/><stop offset=".43" stop-color="#625f5c"/><stop offset=".55" stop-color="#e4dfd7"/><stop offset="1" stop-color="#8e8b84"/></linearGradient>
+      <linearGradient id="smoke" x2=".8" y2="1"><stop stop-color="#706e68"/><stop offset=".6" stop-color="#282826"/><stop offset="1" stop-color="#121211"/></linearGradient>
+      <linearGradient id="amber" x2="1" y2=".65"><stop stop-color="#ffc171"/><stop offset=".6" stop-color="#ff6a11"/><stop offset="1" stop-color="#e84703"/></linearGradient>
+      <pattern id="mesh" width="9" height="9" patternUnits="userSpaceOnUse"><circle r="1.1" cx="4" cy="4" fill="#151513"/></pattern>
+      <g id="plate" stroke-linejoin="round">
+       <path d="M76 0v11q0 5 8 9l115 55q11 5 22 0l115-55q8-4 8-9V0" fill="url(#metal)" stroke="#b0a99e"/>
+       <path d="M84-8 199-63q11-5 22 0L336-8q17 8 0 16L221 63q-11 5-22 0L84 8q-17-8 0-16Z" class="surface"/>
+       <g fill="#191815" stroke="#fff6"><ellipse cx="99" rx="6" ry="3"/><ellipse cx="321" rx="6" ry="3"/></g>
+      </g>
+     </defs>
+     <path stroke="#fff5" stroke-dasharray="3 6" d="M99 27v225M321 27v225M210 0v295"/>
+     <g class="layer" data-layer="2" transform="translate(0 216)"><use href="#plate"/><path d="M140 0 210 33 280 0" stroke="#191815" stroke-width="3"/></g>
+     <g class="layer" data-layer="1" transform="translate(0 146)"><use href="#plate"/><path d="M118 0 210-45 302 0 210 45Z" fill="url(#mesh)"/></g>
+     <g class="layer" data-layer="0" transform="translate(0 76)"><use href="#plate"/>
+      <g transform="matrix(1 .48 -1 .48 210 0)" stroke="#171717" stroke-width="3">
+       <rect x="-23" y="-11" width="46" height="32" rx="4"/><path d="M-13-11v-9a13 13 0 1 1 26 0v9M0 0v10"/>
+      </g>
+     </g>
+     <g class="wires" stroke="currentColor"><path d="M321 76h60l29-29M99 146H39l-28 28M321 216h50l39 39"/></g>
+    </svg>
+   </div>
+   <div class="mechanism">
+    <div class="steps" role="group" aria-label="Data handling">
+     <button aria-pressed="true">Sign-in</button><button aria-pressed="false">Storage</button><button aria-pressed="false">Backup</button>
+    </div>
+    <div class="explanations" aria-live="polite">
+    <p>Supabase handles sign-in. Each account gets a separate local profile in the browser.</p>
+    <p hidden>Records and attachments stay in the browser. Oroquill uses localStorage and IndexedDB.</p>
+    <p hidden>Cloud sync is off in v1. Export a ZIP from Settings to move your work to another device.</p>
+    </div>
+   </div>
+  </section>
+ </article>
+ <div class="project-foot"><span class="mono">React · TypeScript · IndexedDB</span><a href="https://arun-v-p.github.io/Oroquill/?demo">Try demo ↗</a><a href="https://github.com/arun-v-p/Oroquill">Source code ↗</a></div>
 </section>
-<section class="row skills">
-<h2 class="label">Technical skills</h2>
-<dl>
-<div><dt>Languages</dt><dd>Python, Java, TypeScript</dd></div>
-<div><dt>Web</dt><dd>React</dd></div>
-<div><dt>Data</dt><dd>SQL, PostgreSQL</dd></div>
-<div><dt>Tools</dt><dd>Git</dd></div>
-</dl>
+<section id="about" class="profile">
+ <div><h2 class="label">About</h2></div>
+ <div class="bio">
+  <p>I’m Arun, a computer science student at KTU. I’m interested in backend engineering and designing tools for everyday problems.</p>
+  <p class="example">I’m looking for a backend or full-stack internship where I can build and ship reliable software.</p>
+  <a class="line" href="mailto:ar7vp02@gmail.com">Get in touch ↗</a>
+ </div>
+</section>
+<section id="skills" class="profile">
+ <div><h2 class="label">Technical skills</h2>
+  <svg id="plot" viewBox="0 0 400 280" fill="none" aria-hidden="true"></svg>
+ </div>
+ <div class="stack">
+  <details open><summary>Languages<span>Python, Java, TypeScript</span></summary><a href="oroquill.html#revision">How revision dates are calculated ↗</a></details>
+  <details><summary>Web<span>React</span></summary><a href="oroquill.html#today">Explore the daily timeline ↗</a></details>
+  <details><summary>Data<span>SQL, PostgreSQL, IndexedDB</span></summary><a href="oroquill.html#storage">How local profiles work ↗</a></details>
+  <details><summary>Tools<span>Git</span></summary><a href="https://github.com/arun-v-p/arun-v-p.github.io/commits/main/">Portfolio commit history ↗</a></details>
+ </div>
 </section>
 </main>
 <footer id="contact"><div class="inner">
-<div class="reach"><div><h2 class="label">Get in touch</h2>
-<a href="mailto:ar7vp02@gmail.com" class="email line">ar7vp02@gmail.com ↗</a></div>
-<div class="sign" aria-hidden="true"><div class="hello">
+ <div class="reach">
+  <h2 class="label">Get in touch</h2>
+  <div class="sign" aria-hidden="true"><div class="hello">
   <span class="tile" aria-hidden="true"><span class="face"><b>H</b></span></span>
   <span class="tile" aria-hidden="true"><span class="face"><b>E</b></span></span>
   <span class="tile" aria-hidden="true"><span class="face"><b>L</b></span></span>
   <span class="tile" aria-hidden="true"><span class="face"><b>L</b></span></span>
   <span class="tile" aria-hidden="true"><span class="face"><b>O</b></span></span>
   <span class="tile" aria-hidden="true"><span class="face"><b>.</b></span></span>
-</div></div></div>
-<div class="base"><b>Arun V P</b><a href="https://github.com/arun-v-p">GitHub ↗</a><a href="https://www.linkedin.com/in/arun-vp-2jy4/">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div>
+</div></div>
+  <a href="mailto:ar7vp02@gmail.com" class="email line">ar7vp02@gmail.com ↗</a>
+ </div>
+ <div class="base"><b>Arun V P</b><a href="https://github.com/arun-v-p">GitHub ↗</a><a href="https://www.linkedin.com/in/arun-vp-2jy4/">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div>
 </div></footer>
 
+
+<nav class="rail" aria-label="Page sections">
+ <a href="#top" aria-label="Introduction"><span>01</span><em>Introduction</em></a><a href="#work" aria-label="Selected work"><span>02</span><em>Selected work</em></a><a href="#about" aria-label="About"><span>03</span><em>About</em></a><a href="#skills" aria-label="Technical skills"><span>04</span><em>Technical skills</em></a><a href="#contact" aria-label="Contact"><span>05</span><em>Contact</em></a>
+</nav>
 <dialog aria-label="Oroquill with sample data">
  <div class="toolbar"><button aria-pressed="true">Today</button><button aria-pressed="false">Timetable</button><button aria-pressed="false">Calendar</button><button aria-label="Close preview">Close ×</button></div>
  <img width="1440" height="1000" src="assets/oroquill-today.png" alt="Oroquill Today with sample data">
