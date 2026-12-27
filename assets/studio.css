@@ -40,8 +40,8 @@ body { overflow-x:clip }
 .caption::after {content:"";width:28px;height:12px;background:repeating-linear-gradient(110deg,transparent 0 4px,#ff8233 4px 6px)}
 .apparatus {position:relative;flex:1;min-height:180px}
 .apparatus svg {position:absolute;width:100%;height:100%;color:var(--orange);overflow:visible}
-.layer {fill:url(#smoke);stroke:#eee5d799}
-.layer.active,.engine:not([data-step]) .layer[data-layer="0"] {fill:url(#amber);stroke:#ffbb78}
+.layer {stroke:#eee5d799}
+.layer.active,.engine:not([data-step]) .layer[data-layer="0"] {--orange-plate:1;--dark-plate:0;stroke:#ffbb78}
 .steps {gap:clamp(10px,1.6vw,32px);border-bottom:1px solid #fff3}
 .explanations {display:grid}
 .explanations p {grid-area:1/1}

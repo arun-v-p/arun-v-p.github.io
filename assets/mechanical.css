@@ -148,7 +148,8 @@
  }
 }
 @keyframes shade {to{opacity:.58}}
-@keyframes recede {to{transform:translateY(5%) scale(.94)}}
+/* Move the board without rescaling the tile textures during the first scroll. */
+@keyframes recede {to{transform:translateY(5%)}}
 @keyframes sweep {to{transform:translateX(94%)}}
 @keyframes settle {from{transform:scale(.96)}}
 @keyframes lift {from{transform:translateY(126px)}to{transform:translateY(76px)}}

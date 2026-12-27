@@ -79,7 +79,12 @@ button{font:inherit;color:inherit;background:none;cursor:pointer;border:none;pad
 .cycle.stopped::before{content:"▶"}
 .sound:before{content:"";display:inline-block;width:.65em;height:.65em;background:#877f72;margin-right:.55em}
 .sound[aria-pressed=true]:before{background:#ff6506}
-.tile{perspective:54em}
+/* The nameboard rotates around the hinge without a perspective projection.
+   Keep its resting faces on stable layers when the temporary flaps disappear. */
+.hello .tile{perspective:54em}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference) {
+  #nameboard .tile > .face:first-child {transform:translateZ(0)}
+}
 .face.upper{clip-path:inset(0 0 50% 0)}
 .face.lower{clip-path:inset(50% 0 0 0)}
 .face.flap{backface-visibility:hidden;transform-origin:50% 50%}

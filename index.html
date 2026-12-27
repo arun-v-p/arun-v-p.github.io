@@ -17,10 +17,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <script defer src="assets/site.js?v=9"></script>
-<link rel="stylesheet" href="assets/studio.css?v=8">
-<link rel="stylesheet" href="assets/mechanical.css?v=8">
+<link rel="stylesheet" href="assets/studio.css?v=10">
+<link rel="stylesheet" href="assets/mechanical.css?v=10">
 <script defer src="assets/studio.js?v=8"></script>
 </head>
 <body>
@@ -79,14 +79,10 @@
    <div class="apparatus" aria-hidden="true">
     <svg viewBox="0 0 420 300" fill="none">
      <defs>
-      <linearGradient id="metal" x2="1" y2=".5"><stop stop-color="#f6f1e8"/><stop offset=".43" stop-color="#625f5c"/><stop offset=".55" stop-color="#e4dfd7"/><stop offset="1" stop-color="#8e8b84"/></linearGradient>
-      <linearGradient id="smoke" x2=".8" y2="1"><stop stop-color="#706e68"/><stop offset=".6" stop-color="#282826"/><stop offset="1" stop-color="#121211"/></linearGradient>
-      <linearGradient id="amber" x2="1" y2=".65"><stop stop-color="#ffc171"/><stop offset=".6" stop-color="#ff6a11"/><stop offset="1" stop-color="#e84703"/></linearGradient>
       <pattern id="mesh" width="9" height="9" patternUnits="userSpaceOnUse"><circle r="1.1" cx="4" cy="4" fill="#151513"/></pattern>
-      <g id="plate" stroke-linejoin="round">
-       <path d="M76 0v11q0 5 8 9l115 55q11 5 22 0l115-55q8-4 8-9V0" fill="url(#metal)" stroke="#b0a99e"/>
-       <path d="M84-8 199-63q11-5 22 0L336-8q17 8 0 16L221 63q-11 5-22 0L84 8q-17-8 0-16Z" class="surface"/>
-       <g fill="#191815" stroke="#fff6"><ellipse cx="99" rx="6" ry="3"/><ellipse cx="321" rx="6" ry="3"/></g>
+      <g id="plate">
+       <image x="70" y="-70" width="280" height="152" href="assets/smoke.webp" style="opacity:var(--dark-plate,1)"/>
+       <image x="70" y="-70" width="280" height="152" href="assets/amber.webp" style="opacity:var(--orange-plate,0)"/>
       </g>
      </defs>
      <path stroke="#fff5" stroke-dasharray="3 6" d="M99 27v225M321 27v225M210 0v295"/>
@@ -117,7 +113,7 @@
  <div class="project-foot"><span class="mono">React · TypeScript · IndexedDB</span><a href="oroquill.html#lanes">Try the layout example ↗</a><a href="https://github.com/arun-v-p/Oroquill">Source code ↗</a></div>
 </section>
 <section id="about" class="profile">
- <div><h2 class="label">About</h2><img class="cutaway" src="assets/flap.svg" alt="" width="400" height="310"></div>
+ <div><h2 class="label">About</h2><img class="cutaway" src="assets/drawing.webp" loading="lazy" decoding="async" alt="" width="400" height="310"></div>
  <div class="bio">
   <p>I’m Arun, a computer science student at KTU interested in backend engineering.</p>
   <p class="example">Building Oroquill meant deciding what belongs to an account, what stays in the browser and how a student can move their work to another device.</p>
