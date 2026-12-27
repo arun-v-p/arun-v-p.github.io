@@ -124,6 +124,7 @@ async function turn(tile, entrance = false) {
   }
 }
 
+let observeSections;
 if ('IntersectionObserver' in window && Element.prototype.animate) {
   if (board) {
     const tiles = [...board.children];
@@ -244,8 +245,11 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       }
     }
   },{threshold:.08});
-  document.querySelectorAll('.hello,.case figure,.bio,.stack,.row > *, .reach h2')
-    .forEach(el => observer.observe(el));
+  observeSections = root => {
+    root.querySelectorAll('.hello,.case figure,.bio,.stack,.row > *, .reach h2')
+      .forEach(el => observer.observe(el));
+  };
+  observeSections(document);
   document.querySelectorAll('.tile').forEach(tile => {
     tile.addEventListener('pointerenter',e => { if(e.pointerType==='mouse') turn(tile); });
     tile.addEventListener('pointerdown',() => turn(tile));

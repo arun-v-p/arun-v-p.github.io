@@ -143,3 +143,106 @@ function syncRail() {
 }
 showRail.addEventListener('change',syncRail);
 syncRail();
+
+// Prepare only the local case study. Ordinary links still work on a cold click,
+// in a new tab, on slow connections and when the browser lacks view transitions.
+function prepareCaseStudy(link) {
+  const connection = navigator.connection;
+  if (reduced.matches || !document.startViewTransition || !CSS.supports('selector(:active-view-transition)') ||
+      !location.protocol.startsWith('http') || connection?.saveData ||
+      /2g/.test(connection?.effectiveType)) return;
+
+  const url = new URL(link.href);
+  let timer, pending = false;
+  async function prepare() {
+    if (pending || document.hidden || reduced.matches) return;
+    pending = true;
+    try {
+      // Fetch both small files in parallel. The linked document stays the source of truth.
+      const examples = document.createElement('script');
+      examples.src = 'assets/examples.js?v=13';
+      examples.fetchPriority = 'low';
+      const [response] = await Promise.all([
+        fetch(url, {priority:'low',mode:'same-origin'}),
+        new Promise((resolve,reject) => {
+          examples.onload = resolve;
+          examples.onerror = reject;
+          document.head.append(examples);
+        })
+      ]);
+      if (!response.ok || response.redirected) return;
+      const page = new DOMParser().parseFromString(await response.text(),'text/html');
+      if (!page.body.matches('.case') || !page.querySelector('#lanes') ||
+          !page.querySelector('script[src="assets/examples.js?v=13"]')) return;
+      page.querySelectorAll('script').forEach(node => node.remove());
+      initExamples(page.body);
+      connectCaseStudy(link, url, page);
+      observer.disconnect();
+    } catch {
+      // A failed warm-up must never prevent ordinary navigation.
+      pending = false;
+    }
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    clearTimeout(timer);
+    if (entry.intersectionRatio >= .25) timer = setTimeout(prepare, 250);
+  }, {threshold:.25});
+  observer.observe(link);
+  link.addEventListener('pointerenter', prepare);
+  link.addEventListener('focus', prepare);
+}
+
+function connectCaseStudy(link, url, page) {
+  const home = document.body;
+  const study = page.body;
+  const metadata = 'title,link[rel="canonical"],meta[name="description"],meta[property^="og:"]';
+  const homeMeta = [...document.head.querySelectorAll(metadata)];
+  const studyMeta = [...page.head.querySelectorAll(metadata)];
+  let transition;
+  let firstVisit = true;
+
+  function showCase(entering) {
+    document.body = entering ? study : home;
+    if (entering && firstVisit) {
+      observeSections?.(study);
+      firstVisit = false;
+    }
+    (entering ? homeMeta : studyMeta).forEach(node => node.remove());
+    document.head.append(...(entering ? studyMeta : homeMeta));
+  }
+  function navigate(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || reduced.matches) return;
+    const entering = event.currentTarget === link;
+    const destination = event.currentTarget.href;
+    if (transition) {
+      transition.skipTransition();
+      return;
+    }
+    event.preventDefault();
+    transition = document.startViewTransition(() => {
+      history.pushState(null, '', destination);
+      showCase(entering);
+      if (entering) {
+        scrollTo({top:0,behavior:'instant'});
+        const title = study.querySelector('h1');
+        title.tabIndex = -1;
+        title.focus({preventScroll:true});
+      } else {
+        home.querySelector('#work').scrollIntoView({behavior:'instant'});
+        link.focus({preventScroll:true});
+      }
+    });
+    transition.updateCallbackDone.catch(() => location.assign(destination));
+    transition.finished.then(clear,clear);
+    function clear() { transition = null; }
+  }
+  link.addEventListener('click',navigate);
+  study.querySelector('header a[href="index.html#work"]').addEventListener('click',navigate);
+  addEventListener('popstate', () => {
+    transition?.skipTransition();
+    const entering = location.pathname === url.pathname;
+    if (entering !== (document.body === study)) showCase(entering);
+  });
+}
+prepareCaseStudy(document.querySelector('.project-intro .action'));
