@@ -38,6 +38,7 @@ function setGlyph(face, glyph) {
 }
 
 // Stationary lower half covers the next glyph until the incoming flap lands.
+const activeFlips = new WeakMap();
 async function flip(tile, next, duration) {
   const face = tile.firstElementChild;
   const bottom = face.cloneNode(true);
@@ -59,10 +60,20 @@ async function flip(tile, next, duration) {
     {transform:'rotateX(6deg)', offset:.91},
     {transform:'rotateX(0deg)'}
   ], {delay:half, duration:half, easing:'ease-out', fill:'both'});
+  // Keep direct handles so settling a flip never has to query computed animations.
+  const settle = () => {
+    lift.finish();
+    land.finish();
+    bottom.remove();
+    out.remove();
+    incoming.remove();
+  };
+  activeFlips.set(tile, settle);
   try {
     await Promise.all([lift.finished,land.finished]);
     if (incoming.isConnected && !reduced.matches) clickSound();
   } finally {
+    if (activeFlips.get(tile) === settle) activeFlips.delete(tile);
     bottom.remove();
     out.remove();
     incoming.remove();
@@ -108,6 +119,29 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
     let visible = false;
     let paused = false;
     let timer;
+    let opening = !scrollY && !location.hash && !matchMedia('(max-width:760px)').matches;
+    function showName() {
+      changing = false;
+      tiles.forEach((tile,i) => {
+        activeFlips.get(tile)?.();
+        const face = tile.firstElementChild;
+        if (face.textContent !== states[0][i]) setGlyph(face, states[0][i]);
+      });
+    }
+    function holdName() {
+      const run = sequence;
+      timer = setTimeout(() => display(1, run), 10200);
+    }
+    function finishOpening() {
+      if (!opening) return;
+      opening = false;
+      removeEventListener('scroll', finishOpening);
+      if (!cycling || !changing) return;
+      sequence++; // Invalidate the staggered callbacks before removing the active flaps.
+      showName();
+      holdName();
+    }
+    if (opening) addEventListener('scroll', finishOpening, {passive:true});
 
     async function display(index, run, entrance = false) {
       if (run !== sequence) return;
@@ -129,6 +163,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       }));
       if (run !== sequence) return;
       changing = false;
+      if (entrance) finishOpening();
       timer = setTimeout(() => display((index + 1) % states.length, run), index === 0 ? 10200 : 2150);
     }
 
@@ -140,18 +175,11 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       sequence++;
       clearTimeout(timer);
       if (active) {
-        // Keep the initial name immediately readable on narrow screens.
-        if (matchMedia('(max-width:760px)').matches) {
-          const run = sequence;
-          changing = false;
-          timer = setTimeout(() => display(1, run), 10200);
-        } else display(0, sequence, true);
+        if (opening) display(0, sequence, true);
+        else holdName();
       } else {
-        for (const tile of tiles) {
-          tile.getAnimations({subtree:true}).forEach(animation => animation.finish());
-          tile.querySelectorAll('.upper,.lower').forEach(layer => layer.remove());
-          setGlyph(tile.firstElementChild, states[0][tiles.indexOf(tile)]);
-        }
+        finishOpening();
+        showName();
       }
     }
     cycle.onclick = () => {
